@@ -1456,7 +1456,13 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
-                                "time": "4:00 p - 7:00 p",
+                                "time": "4:00 p - 5:00 p",
+                                "date": "2026-12-01"
+                            },
+                            {
+                                "session_type": "NYC Parks Lifeguard Qualifying Test",
+                                "days": "Tuesday",
+                                "time": "5:00 p - 7:00 p",
                                 "date": "2026-12-01"
                             }
                         ]
@@ -2373,7 +2379,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": "On Monday, November 30 through Wednesday, December 2, 2026, the gymnasium and climbing wall room at Gertrude Ederle Recreation Center will be closed for maintenance. The center will remain open for normal operational hours. On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
