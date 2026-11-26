@@ -1745,7 +1745,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Beginning on Monday, November 23 through Wednesday, November 25, 2026, the Men's Locker Rooms at Constance Baker Motley Recreation Center will be closed for installation of new lockers. There will be a single-family use changing room available downstairs that can accommodate patrons during this time. The center will remain open for normal operational hours. Please check in with staff at the front ",
+        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -1823,6 +1823,12 @@
                 "session_type": "Constance Baker Motley - Adult Water Exercise",
                 "days": "Wednesday",
                 "time": "2:30 p - 3:30 p",
+                "date": "2026-11-25"
+            },
+            {
+                "session_type": "General Swim",
+                "days": "Wednesday",
+                "time": "4:00 p - 4:45 p",
                 "date": "2026-11-25"
             },
             {
@@ -1998,6 +2004,12 @@
                                 "session_type": "Constance Baker Motley - Adult Water Exercise",
                                 "days": "Wednesday",
                                 "time": "2:30 p - 3:30 p",
+                                "date": "2026-11-25"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Wednesday",
+                                "time": "4:00 p - 4:45 p",
                                 "date": "2026-11-25"
                             }
                         ]
