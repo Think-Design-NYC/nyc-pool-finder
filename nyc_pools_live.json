@@ -18,7 +18,7 @@
         "phone": "(212) 447-2020",
         "url": "https://www.nycgovparks.org/parks/M164/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -785,7 +785,7 @@
         "phone": "(212) 255-3705",
         "url": "https://www.nycgovparks.org/parks/M260/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -1745,7 +1745,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2391,7 +2391,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Monday, November 30 through Wednesday, December 2, 2026, the gymnasium and climbing wall room at Gertrude Ederle Recreation Center will be closed for maintenance. The center will remain open for normal operational hours. On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": "On Monday, November 30 through Wednesday, December 2, 2026, the gymnasium and climbing wall room at Gertrude Ederle Recreation Center will be closed for maintenance. The center will remain open for normal operational hours.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2472,6 +2472,12 @@
                 "date": "2026-11-24"
             },
             {
+                "session_type": "General Open Swim",
+                "days": "Tuesday",
+                "time": "2:15 p - 3:45 p",
+                "date": "2026-11-24"
+            },
+            {
                 "session_type": "Gertrude Ederle: Afterschool Learn to Swim (Tuesday)",
                 "days": "Tuesday",
                 "time": "4:00 p - 5:00 p",
@@ -2528,7 +2534,7 @@
             {
                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                 "days": "Friday",
-                "time": "1:00 p - 1:45 p",
+                "time": "1:00 p - 2:00 p",
                 "date": "2026-11-27"
             },
             {
@@ -2680,6 +2686,12 @@
                                 "date": "2026-11-24"
                             },
                             {
+                                "session_type": "General Open Swim",
+                                "days": "Tuesday",
+                                "time": "2:15 p - 3:45 p",
+                                "date": "2026-11-24"
+                            },
+                            {
                                 "session_type": "Gertrude Ederle: Afterschool Learn to Swim (Tuesday)",
                                 "days": "Tuesday",
                                 "time": "4:00 p - 5:00 p",
@@ -2762,7 +2774,7 @@
                             {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Friday",
-                                "time": "1:00 p - 1:45 p",
+                                "time": "1:00 p - 2:00 p",
                                 "date": "2026-11-27"
                             },
                             {
@@ -2878,7 +2890,7 @@
                             {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Monday",
-                                "time": "1:00 p - 1:45 p",
+                                "time": "1:00 p - 2:00 p",
                                 "date": "2026-11-30"
                             },
                             {
@@ -2929,7 +2941,13 @@
                             {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Tuesday",
-                                "time": "1:00 p - 1:45 p",
+                                "time": "1:00 p - 2:00 p",
+                                "date": "2026-12-01"
+                            },
+                            {
+                                "session_type": "General Open Swim",
+                                "days": "Tuesday",
+                                "time": "2:15 p - 3:45 p",
                                 "date": "2026-12-01"
                             },
                             {
@@ -2980,7 +2998,7 @@
                             {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Wednesday",
-                                "time": "1:00 p - 1:45 p",
+                                "time": "1:00 p - 2:00 p",
                                 "date": "2026-12-02"
                             },
                             {
@@ -3035,6 +3053,12 @@
                                 "date": "2026-12-03"
                             },
                             {
+                                "session_type": "General Open Swim",
+                                "days": "Thursday",
+                                "time": "2:15 p - 3:45 p",
+                                "date": "2026-12-03"
+                            },
+                            {
                                 "session_type": "Gertrude Ederle: Afterschool Learn to Swim (Thursday)",
                                 "days": "Thursday",
                                 "time": "4:00 p - 5:00 p",
@@ -3082,7 +3106,7 @@
                             {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Friday",
-                                "time": "1:00 p - 1:45 p",
+                                "time": "1:00 p - 2:00 p",
                                 "date": "2026-12-04"
                             },
                             {
@@ -3498,7 +3522,7 @@
         "phone": "(718) 485-4633",
         "url": "https://www.nycgovparks.org/parks/B270/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m. Brownsville Recreation Center is open with limited access due to construction. The Golden Age side of the building is open, while the main side of the building is closed. There will be no access to the indoor pool and gymnasium at this time.",
+        "notes": "Brownsville Recreation Center is open with limited access due to construction. The Golden Age side of the building is open, while the main side of the building is closed. There will be no access to the indoor pool and gymnasium at this time.",
         "reduced_hours": false,
         "notice_links": [
             {
@@ -3821,7 +3845,7 @@
         "phone": "(718) 859-3937",
         "url": "https://www.nycgovparks.org/parks/B250/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -4896,7 +4920,7 @@
         "phone": "(718) 771-2787",
         "url": "https://www.nycgovparks.org/parks/B245/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "John's Recreation Center will be closed on Thursday, November 26, 2026. On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -6097,7 +6121,7 @@
         "phone": "(718) 271-7572",
         "url": "https://www.nycgovparks.org/parks/Q099/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m. Tide Gate Bridge Construction Due to construction on the Tide Gate Bridge, located on Meridian Road within Flushing Meadows Corona Park, vehicular traffic will not be allowed to cross the bridge in either direction. Please follow posted detour signs around Meridian Road and ",
+        "notes": "Tide Gate Bridge Construction Due to construction on the Tide Gate Bridge, located on Meridian Road within Flushing Meadows Corona Park, vehicular traffic will not be allowed to cross the bridge in either direction. Please follow posted detour signs around Meridian Road and plan for additional travel time. Pedestrian traffic will still be permitted to cross the bridge.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -7946,7 +7970,7 @@
         "phone": "(718) 276-8686",
         "url": "https://www.nycgovparks.org/parks/Q448/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -8954,7 +8978,7 @@
         "phone": "(718) 402-5157",
         "url": "https://www.nycgovparks.org/parks/X045/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Mary's Recreation Center will be closed on Thursday, November 26, 2026. On Wednesday, November 25th, this recreation center will be open at the regularly scheduled time but will close at 5:00 p.m.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
