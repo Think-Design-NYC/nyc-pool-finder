@@ -996,7 +996,7 @@
         "phone": "(212) 255-3705",
         "url": "https://www.nycgovparks.org/parks/M260/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "The elevator will temporarily be out of service on December 7, 2026, from 8 a.m. \u2013 10 a.m., for monthly maintenance. Please call the center for any updates.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2083,7 +2083,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "The elevator will temporarily be out of service on December 7, 2026, from 10 a.m. \u2013 12 p.m., for monthly maintenance. Please call the center for any updates.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2790,7 +2790,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "On Monday, November 30 through Wednesday, December 2, 2026, the gymnasium and climbing wall room at Gertrude Ederle Recreation Center will be closed for maintenance. The center will remain open for normal operational hours.",
+        "notes": "On Tuesday December 8, 2026, the gymnasium at Gertrude Ederle Recreation Center will be closed from 8:00 a.m. \u2013 6:00 p.m. for a training. The gymnasium will reopen for regular programming at 6 p.m.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -9318,6 +9318,12 @@
                 "date": "2026-11-30"
             },
             {
+                "session_type": "SQPA: Learn to Swim",
+                "days": "Monday",
+                "time": "3:45 p - 4:45 p",
+                "date": "2026-11-30"
+            },
+            {
                 "session_type": "Open Lap Swim",
                 "days": "Monday",
                 "time": "5:00 p - 9:30 p",
@@ -9411,6 +9417,12 @@
                 "session_type": "Roy Wilkins: Senior Water Exercise",
                 "days": "Wednesday",
                 "time": "2:30 p - 3:30 p",
+                "date": "2026-12-02"
+            },
+            {
+                "session_type": "SQPA: Learn to Swim",
+                "days": "Wednesday",
+                "time": "3:45 p - 4:45 p",
                 "date": "2026-12-02"
             },
             {
@@ -9667,6 +9679,12 @@
                                 "date": "2026-11-30"
                             },
                             {
+                                "session_type": "SQPA: Learn to Swim",
+                                "days": "Monday",
+                                "time": "3:45 p - 4:45 p",
+                                "date": "2026-11-30"
+                            },
+                            {
                                 "session_type": "Open Lap Swim",
                                 "days": "Monday",
                                 "time": "5:00 p - 9:30 p",
@@ -9778,6 +9796,12 @@
                                 "session_type": "Roy Wilkins: Senior Water Exercise",
                                 "days": "Wednesday",
                                 "time": "2:30 p - 3:30 p",
+                                "date": "2026-12-02"
+                            },
+                            {
+                                "session_type": "SQPA: Learn to Swim",
+                                "days": "Wednesday",
+                                "time": "3:45 p - 4:45 p",
                                 "date": "2026-12-02"
                             },
                             {
@@ -10072,6 +10096,12 @@
                                 "date": "2026-12-07"
                             },
                             {
+                                "session_type": "SQPA: Learn to Swim",
+                                "days": "Monday",
+                                "time": "3:45 p - 4:45 p",
+                                "date": "2026-12-07"
+                            },
+                            {
                                 "session_type": "Open Lap Swim",
                                 "days": "Monday",
                                 "time": "5:00 p - 9:30 p",
@@ -10183,6 +10213,12 @@
                                 "session_type": "Roy Wilkins: Senior Water Exercise",
                                 "days": "Wednesday",
                                 "time": "2:30 p - 3:30 p",
+                                "date": "2026-12-09"
+                            },
+                            {
+                                "session_type": "SQPA: Learn to Swim",
+                                "days": "Wednesday",
+                                "time": "3:45 p - 4:45 p",
                                 "date": "2026-12-09"
                             },
                             {
