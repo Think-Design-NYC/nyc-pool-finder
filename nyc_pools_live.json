@@ -18,7 +18,7 @@
         "phone": "(212) 447-2020",
         "url": "https://www.nycgovparks.org/parks/M164/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -875,7 +875,7 @@
         "phone": "(212) 255-3705",
         "url": "https://www.nycgovparks.org/parks/M260/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -1043,12 +1043,6 @@
                 "session_type": "Swim For Life at Chelsea Class B Thursday - PS 94K",
                 "days": "Thursday",
                 "time": "11:00 a - 12:00 p",
-                "date": "2026-12-17"
-            },
-            {
-                "session_type": "Swim For Life at Chelsea Class C Thursday - P 12x 045",
-                "days": "Thursday",
-                "time": "12:00 p - 1:00 p",
                 "date": "2026-12-17"
             },
             {
@@ -1392,12 +1386,6 @@
                                 "date": "2026-12-17"
                             },
                             {
-                                "session_type": "Swim For Life at Chelsea Class C Thursday - P 12x 045",
-                                "days": "Thursday",
-                                "time": "12:00 p - 1:00 p",
-                                "date": "2026-12-17"
-                            },
-                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Thursday",
                                 "time": "12:00 p - 12:45 p",
@@ -1586,12 +1574,6 @@
                             {
                                 "session_type": "General Open Swim",
                                 "days": "Monday",
-                                "time": "10:00 a - 10:45 a",
-                                "date": "2026-12-21"
-                            },
-                            {
-                                "session_type": "General Open Swim",
-                                "days": "Monday",
                                 "time": "11:00 a - 1:00 p",
                                 "date": "2026-12-21"
                             },
@@ -1643,12 +1625,6 @@
                             {
                                 "session_type": "General Open Swim",
                                 "days": "Tuesday",
-                                "time": "10:00 a - 10:45 a",
-                                "date": "2026-12-22"
-                            },
-                            {
-                                "session_type": "General Open Swim",
-                                "days": "Tuesday",
                                 "time": "11:00 a - 1:00 p",
                                 "date": "2026-12-22"
                             },
@@ -1683,12 +1659,6 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
                                 "time": "7:00 a - 10:45 a",
-                                "date": "2026-12-23"
-                            },
-                            {
-                                "session_type": "General Open Swim",
-                                "days": "Wednesday",
-                                "time": "10:00 a - 10:45 a",
                                 "date": "2026-12-23"
                             },
                             {
@@ -1883,7 +1853,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2541,7 +2511,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -3125,7 +3095,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Monday",
-                                "time": "7:00 a - 10:45 a",
+                                "time": "7:00 a - 12:45 p",
                                 "date": "2026-12-21"
                             },
                             {
@@ -3158,7 +3128,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
-                                "time": "7:00 a - 10:45 a",
+                                "time": "7:00 a - 12:45 p",
                                 "date": "2026-12-22"
                             },
                             {
@@ -3191,7 +3161,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
-                                "time": "7:00 a - 10:45 a",
+                                "time": "7:00 a - 12:45 p",
                                 "date": "2026-12-23"
                             },
                             {
