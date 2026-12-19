@@ -1,0 +1,74 @@
+{
+  "page": "https://parks.ny.gov/visit/state-parks/riverbank-state-park-denny-farrell-riverbank-state-park",
+  "pool_hours": [
+    "Pool Hours of Operation:",
+    "Monday through Sunday",
+    "6:30am – 8:15am Adult Lap Swim",
+    "NOTE: Lap Swim Card required for entry (Ages 18 & older)",
+    "Monday through Friday",
+    "9:00am – 11:00am Senior Lap Swim/Senior Classes & Special Populations ONLY",
+    "*Proof of age 62+ or pre-authorization required for special needs or reasonable accommodations requests.",
+    "11:00am – 2:30pm Adults (18 & Older) Recreational Swim",
+    "3:30pm – 5:30pm Youth (Ages 11-15 Only) Recreational Swim",
+    "6:30pm – 8:00pm Family / Adult (Ages 16 & older) Rec Swim",
+    "Saturday",
+    "9:00am – 2:00pm Aquatics Classes Only",
+    "3:00pm – 6:00pm Family / Adult (Ages 16 & older) Rec Swim",
+    "Sunday",
+    "9:00am – 1:00pm Family / Adult (Ages 16 & older) Rec Swim",
+    "2:00pm – 6:00pm Family / Adult (Ages 16 & older) Rec Swim"
+  ],
+  "aquatics_notes": [
+    "212-694-3660",
+    "Locker rooms available for use with membership or daily admission entry. *You must bring your own lock or purchase one.",
+    "50 meter indoor pool (October through Labor Day) & 25 meter outdoor pool (4th of July - Labor Day)",
+    "Outdoor water play area with spray ground open seasonally (Fourth of July – End of September *If temp above 80 degrees*).",
+    "Learn to swim, stroke mechanics, water aerobics, etc. Classes available for all ages.",
+    "Red Tails Swimming Team (youth)"
+  ],
+  "pool_fees": [
+    "Aquatics/Pool Entry",
+    "Ages 4-15: $1.00",
+    "Ages 16+: $2.00",
+    "Seniors: $1.00",
+    "Pool rental available for groups.",
+    "*Morning Lap Swim requires a lap swim pass which must be purchased in advance."
+  ],
+  "documents": [
+    {
+      "text": "AQUATICS: Lap Swim Lane Etiquette (English)",
+      "url": "https://parks.ny.gov/sites/default/files/2026-04/AQUATICS%20Lap%20Swim%20Etiquette%20%28Eng%29%20Riverbank2026.pdf",
+      "sha256": "3fcca74a5c903159709b7204f2fb64f1a0b75b3a80f5ab1f0eb5d5bd843cf29d"
+    },
+    {
+      "text": "AQUATICS: Lap Swim Lane Etiquette (Spanish)",
+      "url": "https://parks.ny.gov/sites/default/files/2026-04/AQUATICS%20Lap%20Swim%20Etiquette%20%28Spa%29%20Riverbank2026.pdf",
+      "sha256": "f505dd613a6d3c9d7904982afeb25cb11879b96334258027a0d3b6920f3694db"
+    },
+    {
+      "text": "AQUATICS Pool Rules (English)",
+      "url": "https://parks.ny.gov/sites/default/files/2026-04/AQUATICS%20Pool%20Rules%20%28Eng%29Riverbank2026.pdf",
+      "sha256": "4654651d4f03f6f83b996e91991fb0a816c82bcdb11f8d1e1aacac5c11036a86"
+    },
+    {
+      "text": "AQUATICS Pool Rules (Spanish)",
+      "url": "https://parks.ny.gov/sites/default/files/2026-04/AQUATICS%20Pool%20Rules%20%28Spa%29Riverbank2026.pdf",
+      "sha256": "eeebcf24a16e5304aed1603fe15e8a92215301423abf5649a07e3a4fccdd02e2"
+    },
+    {
+      "text": "2026 Holiday Hours",
+      "url": "https://parks.ny.gov/sites/default/files/2026-07/2026%20HOLIDAYS%20Riverbank.pdf",
+      "sha256": "ff518ef6c5faeb153e3876d18cbfaee224718285f5570ba49a1b025d2ae56fd0"
+    },
+    {
+      "text": "Aquatics End of Year Schedule",
+      "url": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Aquatics_Schedule.pdf",
+      "sha256": "6224a39594ed50f037b429a91858ce62b899c715cfd531ec459fae12ca997fec"
+    },
+    {
+      "text": "Fall/Winter Program Guide",
+      "url": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Fall_Winter_program_guide.pdf",
+      "sha256": "ff0f0e055c7c895c8ad5999fdd00c38b1b807af18d67b9e43db42bd5e6326558"
+    }
+  ]
+}
