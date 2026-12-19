@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { CalendarDays, Info, List, X } from 'lucide-react'
+import { CalendarDays, ExternalLink, Info, List, X } from 'lucide-react'
 import { PoolSummary, TimeChips, summaryOf } from './PoolCard'
 
 // The box over the desktop map: what you get for clicking a pin. It is the
@@ -74,12 +74,19 @@ export default function MapPoolBox({ pool, href, emptyLabel, onClose, onShowInLi
           </button>
         )}
         {href && (
+          // A new tab, so the map and this box stay where they are: the pool's
+          // page has no map, and following the link in place lost it. The
+          // arrow and the hidden text say so (WCAG G201).
           <a
             href={href}
+            target="_blank"
+            rel="noopener"
             className="inline-flex items-center gap-1.5 font-medium text-tile-blue hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-tile-blue"
           >
             <CalendarDays size={15} aria-hidden="true" />
             Full schedule &amp; directions
+            <ExternalLink size={13} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         )}
       </div>
