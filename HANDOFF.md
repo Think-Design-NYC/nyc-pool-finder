@@ -808,8 +808,13 @@ are in `docs/superpowers/specs/2026-10-27-brand-ui-redesign.md`.
     take a slot among them, shift sideways, ease in and out. Sides are decided
     locally (the first colour in the group sets "left") — a global
     orientation was tried and cannot work, because three lines can pairwise
-    share track in ways no single direction satisfies. Stations are white
-    bars across every strand that stops there, a dot when there is one.
+    share track in ways no single direction satisfies. Two clean-ups follow:
+    branch ends are welded onto wherever their trunk was actually drawn
+    (otherwise a short stub sits beside a shifted trunk), and points that
+    double back on the inside of a tight bend are dropped. The A/C/E blue is
+    desaturated towards steel so it can't be read as a "starts soon" pin.
+    Stations are white bars across every strand that stops there, a dot when
+    there is one.
   - *The map is held to WCAG 2 AA by the generator.* Colours live in
     `make_map.py` (`SURFACES`, `TRUNKS`, the label colours) and reach the
     page as `NYC_MAP.colors` and each line's `color`. Every line is tuned to

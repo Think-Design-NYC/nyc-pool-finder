@@ -125,7 +125,9 @@ TEXT_CONTRAST = 4.6  # AA asks for 4.5
 # with the MTA's own hex, the services that wear it, and how much of its
 # saturation survives (brown is pulled back so it doesn't read as the gold).
 TRUNKS = [
-    ("blue", "#0039A6", ["A", "C", "E"], 0.75),
+    # The A/C/E is pulled well back towards steel: at full strength it is the
+    # same blue as the map's "starts soon" pins.
+    ("blue", "#0039A6", ["A", "C", "E"], 0.42),
     ("orange", "#FF6319", ["B", "D", "F", "<F>", "M"], 0.9),
     ("yellow", "#FCCC0A", ["N", "Q", "R", "W"], 1.0),
     ("red", "#EE352E", ["1", "2", "3"], 0.8),
@@ -590,7 +592,7 @@ def in_view(pt):
 def tangents(pts):
     out = []
     for i in range(len(pts)):
-        (x1, y1), (x2, y2) = pts[max(i - 2, 0)], pts[min(i + 2, len(pts) - 1)]
+        (x1, y1), (x2, y2) = pts[max(i - 4, 0)], pts[min(i + 4, len(pts) - 1)]
         d = math.hypot(x2 - x1, y2 - y1) or 1.0
         out.append(((x2 - x1) / d, (y2 - y1) / d))
     return out
@@ -652,7 +654,7 @@ def strands(by_colour):
         ((x, y, (r, i)) for r, (_, pts) in enumerate(runs) for i, (x, y) in enumerate(pts)), cell
     )
     need = round(STRAND_MIN_SHARE / step)
-    out = defaultdict(list)
+    moved = []  # per run, its samples after the sideways shift
     for r, (key, pts) in enumerate(runs):
         n = len(pts)
         # Which other colours run alongside each sample, and whether they run
@@ -706,9 +708,56 @@ def strands(by_colour):
             anchor = ranked[0]
             shifts.append(slot if anchor == key or group[anchor] else -slot)
         shifts = smooth(shifts, round(STRAND_EASE / step / 2))
-        out[key].append(
+        moved.append(
             [(x + ty * off, y - tx * off) for (x, y), (tx, ty), off in zip(pts, tans[r], shifts)]
         )
+
+    # Weld branch ends onto the line they leave. merge_tracks cuts a branch
+    # where it meets track already drawn in its colour, leaving its last few
+    # samples running alongside that trunk — but the trunk may have been
+    # shifted to make room for another colour while the stub was too short to
+    # be. So each loose end is pulled, tapering over the stub, onto wherever
+    # the trunk was actually drawn. A true terminus has no trunk and stays put.
+    weld = round(3.6 / step)
+    where = point_grid(
+        (
+            (x, y, (r, moved[r][i]))
+            for r, (_, pts) in enumerate(runs)
+            for i, (x, y) in enumerate(pts)
+        ),
+        cell,
+    )
+    for r, (key, pts) in enumerate(runs):
+        line = moved[r]
+        for end in (0, -1):
+            x, y = pts[end]
+            near = [
+                (math.hypot(ox - x, oy - y), target)
+                for ox, oy, (o, target) in around(where, cell, x, y)
+                if o != r and runs[o][0] == key
+            ]
+            near = [n for n in near if n[0] <= STRAND_NEAR]
+            if not near:
+                continue
+            tx, ty = min(near)[1]
+            dx, dy = tx - line[end][0], ty - line[end][1]
+            span = min(weld, len(line) // 2)
+            for i in range(span):
+                w = 1 - i / span
+                j = i if end == 0 else len(line) - 1 - i
+                line[j] = (line[j][0] + dx * w, line[j][1] + dy * w)
+
+    out = defaultdict(list)
+    for r, (key, pts) in enumerate(runs):
+        # A strand shifted to the inside of a tight bend can double back on
+        # itself (the offset is wider than the curve). Keep only the points
+        # that still make headway along the track.
+        kept = [moved[r][0]]
+        for p, (tx, ty) in zip(moved[r][1:], tans[r][1:]):
+            if (p[0] - kept[-1][0]) * tx + (p[1] - kept[-1][1]) * ty > 0:
+                kept.append(p)
+        if len(kept) >= 2:
+            out[key].append(kept)
     return out
 
 
