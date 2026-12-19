@@ -137,6 +137,30 @@ launchctl bootout   gui/$UID/com.thinkdesign.poolfinder-refresh                 
 If the Mac is asleep at 06:00, launchd runs the job on the next wake. The job only
 fires while the user is logged in (it needs the login keychain for `git push`).
 
+### Riverbank page watch (daily at 07:00 local)
+
+Riverbank's timetable is typed by hand from the NYS Parks page, so a second
+LaunchAgent on the primary Mac watches that page and opens a pull request when
+the pool hours, prices or pool-related documents change. GitHub's email about
+the pull request is the notification.
+
+- **Plist:** `~/Library/LaunchAgents/com.thinkdesign.poolfinder-riverbank-watch.plist`
+- **Script:** `/Users/rshah/Claude/Projects/pool-finder-refresh/scripts/watch_riverbank.sh`
+  (the same dedicated clone as the refresh; it works in a throwaway git
+  worktree and never moves that clone off `main`)
+- **Log:** `~/Library/Logs/poolfinder-riverbank-watch.log`
+- **Needs:** an authenticated `gh` (`gh auth status`) for opening the pull request.
+- **On a change:** a branch `riverbank-watch/<date>` with the new
+  `data/riverbank-watch.json`, and a pull request listing what changed. While
+  that pull request is open it is the baseline, so the same change is not
+  reported again; a further change adds a commit and a comment. Merge it once
+  `data/riverbank.json` has been brought up to date (or doesn't need to be).
+- **If the page can't be read:** a "Riverbank watch failed" notification.
+- **Try it without pushing:** `DRY_RUN=1 ./scripts/watch_riverbank.sh`
+
+A cloud scheduled task ("Riverbank pool page watch") was created for this
+first and is paused: the cloud sandbox refuses connections to parks.ny.gov.
+
 ### Failure notification and the browser fallback
 
 `refresh.sh` raises a macOS notification ("Pool Finder refresh failed") on any

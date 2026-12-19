@@ -22,9 +22,10 @@ What it watches:
     ones there are, and the contents (SHA-256) of each — a new timetable can
     be uploaded under an unchanged URL.
 
-A daily cloud scheduled task runs this and opens a pull request when it exits
-1; merging that pull request accepts the new snapshot as the baseline. It does
-not edit data/riverbank.json — reading a new timetable is still a person's job.
+scripts/watch_riverbank.sh runs this every morning on the primary Mac and
+opens a pull request when it exits 1; merging that pull request accepts the
+new snapshot as the baseline. Nothing edits data/riverbank.json — reading a
+new timetable is still a person's job.
 
 Standard library only.
 """
