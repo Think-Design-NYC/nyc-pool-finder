@@ -1046,9 +1046,9 @@
                 "date": "2026-12-17"
             },
             {
-                "session_type": "Adult Lap Swim",
+                "session_type": "Swim For Life at Chelsea Class C Thursday - P 12x 045",
                 "days": "Thursday",
-                "time": "12:00 p - 12:45 p",
+                "time": "12:00 p - 1:00 p",
                 "date": "2026-12-17"
             },
             {
@@ -1386,9 +1386,9 @@
                                 "date": "2026-12-17"
                             },
                             {
-                                "session_type": "Adult Lap Swim",
+                                "session_type": "Swim For Life at Chelsea Class C Thursday - P 12x 045",
                                 "days": "Thursday",
-                                "time": "12:00 p - 12:45 p",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-17"
                             },
                             {
@@ -2664,12 +2664,6 @@
                 "date": "2026-12-17"
             },
             {
-                "session_type": "General Open Swim",
-                "days": "Thursday",
-                "time": "2:15 p - 4:45 p",
-                "date": "2026-12-17"
-            },
-            {
                 "session_type": "Gertrude Ederle: Afterschool Learn to Swim (Thursday)",
                 "days": "Thursday",
                 "time": "4:00 p - 5:00 p",
@@ -2714,7 +2708,7 @@
             {
                 "session_type": "General Open Swim",
                 "days": "Friday",
-                "time": "2:15 p - 4:45 p",
+                "time": "2:15 p - 3:45 p",
                 "date": "2026-12-18"
             },
             {
@@ -2950,12 +2944,6 @@
                                 "date": "2026-12-17"
                             },
                             {
-                                "session_type": "General Open Swim",
-                                "days": "Thursday",
-                                "time": "2:15 p - 4:45 p",
-                                "date": "2026-12-17"
-                            },
-                            {
                                 "session_type": "Gertrude Ederle: Afterschool Learn to Swim (Thursday)",
                                 "days": "Thursday",
                                 "time": "4:00 p - 5:00 p",
@@ -3009,7 +2997,7 @@
                             {
                                 "session_type": "General Open Swim",
                                 "days": "Friday",
-                                "time": "2:15 p - 4:45 p",
+                                "time": "2:15 p - 3:45 p",
                                 "date": "2026-12-18"
                             },
                             {
@@ -3618,7 +3606,7 @@
         "phone": "(718) 485-4633",
         "url": "https://www.nycgovparks.org/parks/B270/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Brownsville Recreation Center is open with limited access due to construction. The Golden Age side of the building is open, while the main side of the building is closed. There will be no access to the indoor pool and gymnasium at this time.",
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve. Brownsville Recreation Center is open with limited access due to construction. The Golden Age side of the building is open,",
         "reduced_hours": false,
         "notice_links": [
             {
@@ -3941,7 +3929,7 @@
         "phone": "(718) 859-3937",
         "url": "https://www.nycgovparks.org/parks/B250/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -4968,7 +4956,7 @@
         "phone": "(718) 771-2787",
         "url": "https://www.nycgovparks.org/parks/B245/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -5887,9 +5875,27 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "General Swim",
+                                "days": "Monday",
+                                "time": "9:30 a - 10:45 a",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Monday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "11:00 a - 12:45 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Monday",
+                                "time": "1:00 p - 1:45 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Monday",
+                                "time": "2:00 p - 2:45 p",
                                 "date": "2026-12-21"
                             },
                             {
@@ -5944,9 +5950,27 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "General Swim",
+                                "days": "Tuesday",
+                                "time": "9:30 a - 10:45 a",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "11:00 a - 12:45 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Tuesday",
+                                "time": "1:00 p - 1:45 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Tuesday",
+                                "time": "2:00 p - 2:45 p",
                                 "date": "2026-12-22"
                             },
                             {
@@ -5992,6 +6016,18 @@
                                 "session_type": "St. John's: Senior Water Exercise",
                                 "days": "Wednesday",
                                 "time": "8:30 a - 9:15 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Wednesday",
+                                "time": "9:30 a - 10:45 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:45 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -6205,7 +6241,7 @@
         "phone": "(718) 271-7572",
         "url": "https://www.nycgovparks.org/parks/Q099/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Tide Gate Bridge Construction Due to construction on the Tide Gate Bridge, located on Meridian Road within Flushing Meadows Corona Park, vehicular traffic will not be allowed to cross the bridge in either direction. Please follow posted detour signs around Meridian Road and plan for additional travel time. Pedestrian traffic will still be permitted to cross the bridge.",
+        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 24, 2026 for Christmas Eve. Tide Gate Bridge Construction Due to construction on the Tide Gate Bridge, located on Meridian Road within Flushing Meadows",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -7967,7 +8003,7 @@
                                 "date": "2026-12-24"
                             },
                             {
-                                "session_type": "Winter FMAC: Holiday Learn to Swim Class A",
+                                "session_type": "FMAC: Holiday Learn to Swim Class A",
                                 "days": "Thursday",
                                 "time": "10:00 a - 10:45 a",
                                 "date": "2026-12-24"
@@ -7979,7 +8015,7 @@
                                 "date": "2026-12-24"
                             },
                             {
-                                "session_type": "Winter FMAC: Holiday Learn to Swim Class B",
+                                "session_type": "FMAC: Holiday Learn to Swim Class B",
                                 "days": "Thursday",
                                 "time": "11:00 a - 11:45 a",
                                 "date": "2026-12-24"
@@ -7991,7 +8027,7 @@
                                 "date": "2026-12-24"
                             },
                             {
-                                "session_type": "Winter FMAC: Holiday Learn to Swim Class C",
+                                "session_type": "FMAC: Holiday Learn to Swim Class C",
                                 "days": "Thursday",
                                 "time": "12:00 p - 12:45 p",
                                 "date": "2026-12-24"
@@ -8228,7 +8264,7 @@
         "phone": "(718) 276-8686",
         "url": "https://www.nycgovparks.org/parks/Q448/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Beginning on Tuesday, December 22, 2026 the gymnasium at Roy Wilkins Recreation Center will be temporarily closed for repairs to the gymnasium floor. The project is expected to take six weeks to complete.",
+        "notes": "Beginning on Tuesday, December 22, 2026 the gymnasium at Roy Wilkins Recreation Center will be temporarily closed for repairs to the gymnasium floor. The project is expected to take six weeks to complete. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Recreation Centers will open at their regularly schedule",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -9290,7 +9326,7 @@
         "phone": "(718) 402-5157",
         "url": "https://www.nycgovparks.org/parks/X045/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Due to a special event, the basketball gym will not be available for regular programming use on Sunday December 20th from 8am-4pm.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
