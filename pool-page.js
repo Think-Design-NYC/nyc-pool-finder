@@ -243,7 +243,9 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-un .k{font-weight:700;font-size:.92rem}
 .pp-cal{display:inline-block;margin-top:.15rem;font-size:.74rem;font-weight:600;text-decoration:none}
 .pp-cal:hover{text-decoration:underline}
-.pp-map{display:block;width:100%;height:auto;border-radius:.75rem;background:#c9ebf6}
+.pp-map{display:block;width:100%;height:auto;border-radius:.75rem;background:#d6f1fa}
+.pp-card .pp-map-credit{margin:.25rem 0 .6rem;font-size:.68rem;color:#5a6e85;text-align:right}
+.pp-map-credit a{color:inherit}
 .pp-good{margin:.25rem 0 0;padding-left:1.1rem}
 .pp-good li{margin:.35rem 0}
 .pp-day{margin-bottom:.5rem}
@@ -512,20 +514,67 @@ function goodToKnow(pool) {
 const directionsUrl = (pool) =>
   `https://maps.google.com/?q=${encodeURIComponent(`${pool.pool_name} New York NY`)}`
 
-// A crop of the shared /nyc-map.svg around the pool (scripts/make_map.py).
+// A crop of the shared /nyc-map.svg around the pool (scripts/make_map.py):
+// parks, water, subway lines and station dots come from that one cached file.
+// The names of the stations nearest the pool are written here, into the page,
+// so they are real text in the page's own font — nearest first, each on
+// whichever side of its dot is free, skipped if neither is.
+const MAP_W = 150
+const MAP_H = 95
+const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+
+function stationLabels(x, y, taken) {
+  const size = 5
+  const edge = [x - MAP_W / 2 + 1, y - MAP_H / 2 + 1, x + MAP_W / 2 - 1, y + MAP_H / 2 - 1]
+  const boxes = [...taken]
+  const out = []
+  const near = NYC_MAP.subway.stations
+    .map(([sx, sy, name, routes, half]) => ({ sx, sy, name, routes, half, d: Math.hypot(sx - x, sy - y) }))
+    .filter((s) => Math.abs(s.sx - x) < MAP_W / 2 && Math.abs(s.sy - y) < MAP_H / 2)
+    .sort((a, b) => a.d - b.d)
+  for (const s of near) {
+    if (out.length === 6) break
+    const text = `${s.name} ${s.routes}`
+    const w = text.length * size * 0.5 + 1
+    const gap = s.half + 2.2 // clear of the station's marker, which may be a bar
+    const right = [s.sx + gap, s.sy - size * 0.6, s.sx + gap + w, s.sy + size * 0.6]
+    const left = [s.sx - gap - w, s.sy - size * 0.6, s.sx - gap, s.sy + size * 0.6]
+    const fits = (b) =>
+      b[0] > edge[0] && b[2] < edge[2] && b[1] > edge[1] && b[3] < edge[3] && !boxes.some((o) => hits(b, o))
+    const side = fits(right) ? 'start' : fits(left) ? 'end' : null
+    if (!side) continue
+    boxes.push(side === 'start' ? right : left)
+    out.push(
+      `<text x="${(side === 'start' ? s.sx + gap : s.sx - gap).toFixed(1)}" y="${s.sy.toFixed(1)}" text-anchor="${side}" dominant-baseline="central">${esc(s.name)} <tspan font-weight="600">${esc(s.routes)}</tspan></text>`,
+    )
+  }
+  return out.length
+    ? `<g font-size="${size}" fill="${NYC_MAP.colors.label}" stroke="${NYC_MAP.colors.land}" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke" font-family="'Instrument Sans',sans-serif">${out.join('')}</g>`
+    : ''
+}
+
 function mapHtml(pool) {
   if (pool.place?.lat == null) return ''
   const [x, y] = projectToMap(pool.place.lat, pool.place.lng)
-  const w = 150
-  const h = 95
+  const w = MAP_W
+  const h = MAP_H
   const label = pool.pool_name.replace(/ (Pool|Pool & Rink|Recreation Center Pool)$/, '')
   const lw = label.length * 3.3 + 8
+  // The pool's own marker and name tag always win their space.
+  const taken = [
+    [x - lw / 2 - 1, y - 14, x + lw / 2 + 1, y - 3],
+    [x - 3, y - 3, x + 3, y + 3],
+  ]
+  // The OpenStreetMap credit is a licence condition (ODbL) — it stays for as
+  // long as the map draws any OSM layer.
   return `<svg class="pp-map" viewBox="${(x - w / 2).toFixed(1)} ${(y - h / 2).toFixed(1)} ${w} ${h}" role="img" aria-label="${esc(`Map of the area around ${pool.pool_name}`)}">
     <image href="/nyc-map.svg" x="0" y="0" width="${NYC_MAP.width}" height="${NYC_MAP.height}" />
+    ${stationLabels(x, y, taken)}
     <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#f2542d" />
     <rect x="${(x - lw / 2).toFixed(1)}" y="${(y - 13).toFixed(1)}" width="${lw.toFixed(1)}" height="9" rx="4.5" fill="#f2542d" stroke="#fff" stroke-width=".8" />
     <text x="${x.toFixed(1)}" y="${(y - 8.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="5.2" font-weight="700" fill="#fff" font-family="'Instrument Sans',sans-serif">${esc(label)}</text>
-  </svg>`
+  </svg>
+  <p class="pp-map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors</p>`
 }
 
 function gettingThere(pool, address) {

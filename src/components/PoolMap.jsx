@@ -1,12 +1,23 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Maximize2, Minus, Plus } from 'lucide-react'
 import { NYC_MAP, projectToMap } from '../nycMap'
 import { formatClock, poolAnchorId, shortPoolName } from '../utils'
 
-// The mockup's map pane. A flat SVG drawn from NYC Open Data borough outlines
-// (scripts/make_map.py), so there are no tiles, no third-party requests and it
-// works offline. No street detail — directions are a link away on each pool
-// page.
+// The mockup's map pane. A flat SVG drawn once by scripts/make_map.py — NYC
+// Open Data borough outlines, plus parks, lakes, subway lines and the land
+// around the city from OpenStreetMap, and the MTA's stations — so there are no
+// tiles, no third-party requests and it works offline. No streets — directions
+// are a link away on each pool page; parks and the subway are how people place
+// a pool anyway ("by the 6 at 110th, top of the park").
+//
+// The OpenStreetMap credit in the legend is a licence condition (ODbL). It
+// stays for as long as any OSM layer does.
+//
+// Every colour on the base map comes from NYC_MAP.colors and the subway lines'
+// own `color`, which make_map.py checks against WCAG AA (3:1 for lines, 4.5:1
+// for names, on land, park and water alike) before it will write the file.
+// Don't hand-pick a map colour here: quiet comes from size and weight, never
+// from a paler grey.
 //
 // It always covers the whole city: every pool is on it whatever borough the
 // list is filtered to. The borough only decides where it starts (`focus`);
@@ -52,7 +63,53 @@ const PAD = 70 // view box units around the framed pins
 const MIN_W = 320 // the starting frame never zooms in further than this
 const ZOOM_MIN_W = 110 // how far the reader can zoom in
 const ZOOM_MAX_W = 1300 // ...and out
-const SLACK = 250 // how far past the drawn map the view may pan
+const SLACK = NYC_MAP.pan // how far past the frame the view may pan (the land is drawn that far)
+
+// What shows at which zoom, in view box units per screen pixel (`k`: smaller
+// is closer). A Manhattan-wide view is about 0.7; the whole city about 2.
+const DOTS_K = 1.3 // station dots
+const PARK_NAMES_K = 1.3
+const STATION_NAMES_K = 0.6
+const BOROUGH_NAMES_K = 0.45 // borough names give way once you're inside one
+
+const C = NYC_MAP.colors
+// `half` is how far a station's marker reaches sideways (a bar across every
+// strand that stops there), so its name starts clear of it.
+const STATIONS = NYC_MAP.subway.stations.map(([x, y, name, routes, half]) => ({ x, y, name, routes, half }))
+
+const hits = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]
+
+// Which park and station names fit at this zoom, and where. Greedy, in a fixed
+// order (pools' own labels, then parks biggest first, then stations busiest
+// first), over the whole map rather than the visible part — so panning never
+// makes a name appear or vanish, only zooming does.
+function placeLabels(k, taken) {
+  const boxes = [...taken]
+  const out = []
+  const free = (box) => !boxes.some((b) => hits(box, b))
+  if (k < PARK_NAMES_K) {
+    for (const { name, at: [x, y] } of NYC_MAP.parks.labels) {
+      const w = name.length * 5.6 * k
+      const box = [x - w / 2, y - 7 * k, x + w / 2, y + 7 * k]
+      if (!free(box)) continue
+      boxes.push(box)
+      out.push({ kind: 'park', key: `park-${name}`, x, y, name })
+    }
+  }
+  if (k < STATION_NAMES_K) {
+    for (const s of STATIONS) {
+      const w = (s.name.length * 5.4 + 5 + s.routes.length * 5.2) * k
+      const gap = s.half + 6 * k
+      const right = [s.x + gap - k, s.y - 6.5 * k, s.x + gap + k + w, s.y + 6.5 * k]
+      const left = [s.x - gap - k - w, s.y - 6.5 * k, s.x - gap + k, s.y + 6.5 * k]
+      const side = free(right) ? 'right' : free(left) ? 'left' : null
+      if (!side) continue
+      boxes.push(side === 'right' ? right : left)
+      out.push({ kind: 'station', key: `st-${s.x}-${s.y}`, side, ...s })
+    }
+  }
+  return out
+}
 
 function pinLabel(pool) {
   if (pool.lead.group === 'on') return 'Now'
@@ -149,6 +206,40 @@ export default function PoolMap({
   // View box units per screen pixel. Pins and labels are drawn in multiples of
   // it, so they stay the same size on screen however far it zooms.
   const k = vw / size.w
+  // Subway stroke, in view units: the strand spacing less a hairline once
+  // zoomed in, clamped to 1.3–3 screen pixels.
+  const lineW = Math.min(Math.max(NYC_MAP.subway.gap - 0.25, 1.3 * k), 3 * k)
+
+  // Park and station names, kept clear of the pools' own pins and labels
+  // (which always win) and of the borough names while those are showing.
+  const takenKey = [...placed, ...shut].map((m) => m.id).join(',') + (youAt ? youAt.join(',') : '')
+  const labels = useMemo(() => {
+    const taken = [
+      ...placed.map(({ pool, at: [x, y] }) => {
+        const w = (pinLabel(pool).length * 8 + 18) * k * 1.2
+        const nameW = shortPoolName(pool).length * 6.6 * k * 1.2
+        return [x - w / 2 - nameW - 6 * k, y - 38 * k, x + w / 2 + nameW + 6 * k, y + 5 * k]
+      }),
+      ...shut.map(({ pool, at: [x, y] }) => {
+        const nameW = (shortPoolName(pool).length + idleLabel.length + 3) * 6.2 * k
+        return [x - 14 * k - nameW, y - 12 * k, x + 14 * k + nameW, y + 26 * k]
+      }),
+      ...(youAt ? [[youAt[0] - 24 * k, youAt[1] - 26 * k, youAt[0] + 24 * k, youAt[1] + 16 * k]] : []),
+      ...(k >= BOROUGH_NAMES_K
+        ? NYC_MAP.boroughs.map(({ name, label: [x, y] }) => {
+            const w = name.length * 9.5 * k
+            return [x - w / 2, y - 12 * k, x + w / 2, y + 4 * k]
+          })
+        : []),
+    ]
+    return placeLabels(k, taken)
+    // Positions only change with the pins themselves; `takenKey` stands in for them.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [k, takenKey, idleLabel])
+  // Only what's in the frame goes into the DOM.
+  const shown = labels.filter(
+    (l) => l.x > vx - 150 * k && l.x < vx + vw + 150 * k && l.y > vy - 20 * k && l.y < vy + vh + 20 * k,
+  )
 
   const clamp = useCallback(
     ([x, y, w]) => {
@@ -261,7 +352,7 @@ export default function PoolMap({
   const order = [...placed].sort((a, b) => (a.id === highlightId) - (b.id === highlightId))
 
   return (
-    <div ref={boxRef} className={`relative overflow-hidden bg-[#c9ebf6] ${className}`}>
+    <div ref={boxRef} className={`relative overflow-hidden ${className}`} style={{ background: C.water }}>
       <svg
         ref={svgRef}
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
@@ -272,27 +363,91 @@ export default function PoolMap({
         role="img"
         aria-label={`Map of ${placed.length} pools`}
       >
-        {NYC_MAP.context.map((c) => (
-          <path key={c.name} d={c.d} fill="#eef2f5" />
-        ))}
-        {NYC_MAP.boroughs.map((b) => (
-          <path key={b.name} d={b.d} fill="#f4f7fa" stroke="#dce4ec" strokeWidth={k} />
-        ))}
-        {[...NYC_MAP.boroughs, ...NYC_MAP.context].map((b) => (
-          <text
-            key={`${b.name}-label`}
-            x={b.label[0]}
-            y={b.label[1]}
-            textAnchor={NYC_MAP.context.includes(b) ? 'end' : 'middle'}
-            fontSize={11 * k}
-            letterSpacing={1.5 * k}
-            fill="#5a6e85"
-            fontWeight="600"
-            style={{ textTransform: 'uppercase' }}
-          >
-            {b.name}
-          </text>
-        ))}
+        {/* The base map, bottom up: the land around the city and the rivers
+            that cut it, the boroughs, parks, lakes, subway. Decorative — the
+            pins above carry everything the list says. */}
+        <g aria-hidden="true">
+          <path d={NYC_MAP.context.d} fill={C.context} />
+          <path d={NYC_MAP.context.water} fill={C.water} />
+          {NYC_MAP.boroughs.map((b) => (
+            <path key={b.name} d={b.d} fill={C.land} stroke={C.shore} strokeWidth={k} />
+          ))}
+          <path d={NYC_MAP.parks.d} fill={C.park} />
+          <path d={NYC_MAP.water} fill={C.water} />
+          {/* Subway lines: one strand per trunk colour, side by side where
+              colours share a street. The strands are a fixed distance apart
+              on the map, so the stroke follows the zoom: never thinner than
+              ~1.3px, never so wide that neighbours merge once there's room. */}
+          <g fill="none" strokeWidth={lineW} strokeLinejoin="round" strokeLinecap="round">
+            {NYC_MAP.subway.lines.map((line) => (
+              <path key={line.key} d={line.d} stroke={line.color} />
+            ))}
+          </g>
+          {k < DOTS_K && (
+            <>
+              <path d={NYC_MAP.subway.marks} fill="none" stroke={C.mark} strokeWidth={lineW + 3 * k} strokeLinecap="round" />
+              <path d={NYC_MAP.subway.marks} fill="none" stroke="#fff" strokeWidth={lineW + 0.8 * k} strokeLinecap="round" />
+            </>
+          )}
+          {[
+            ...(k >= BOROUGH_NAMES_K ? NYC_MAP.boroughs.map((b) => ({ ...b, anchor: 'middle' })) : []),
+            ...NYC_MAP.context.labels.map((c) => ({ name: c.name, label: c.at, anchor: c.anchor })),
+          ].map((b) => (
+            <text
+              key={`${b.name}-label`}
+              x={b.label[0]}
+              y={b.label[1]}
+              textAnchor={b.anchor}
+              fontSize={11 * k}
+              letterSpacing={1.5 * k}
+              fill={C.label}
+              fontWeight="600"
+              style={{ textTransform: 'uppercase' }}
+            >
+              {b.name}
+            </text>
+          ))}
+          {shown.map((l) =>
+            l.kind === 'park' ? (
+              <text
+                key={l.key}
+                x={l.x}
+                y={l.y}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize={10.5 * k}
+                fontWeight="600"
+                fontStyle="italic"
+                fill={C.parkLabel}
+                stroke={C.park}
+                strokeWidth={3 * k}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {l.name}
+              </text>
+            ) : (
+              <text
+                key={l.key}
+                x={l.side === 'right' ? l.x + l.half + 6 * k : l.x - l.half - 6 * k}
+                y={l.y}
+                textAnchor={l.side === 'right' ? 'start' : 'end'}
+                dominantBaseline="central"
+                fontSize={10 * k}
+                fill={C.label}
+                stroke={C.land}
+                strokeWidth={3 * k}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {l.name}
+                <tspan dx={4 * k} fontSize={9 * k} fontWeight="600" wordSpacing={2.5 * k}>
+                  {l.routes}
+                </tspan>
+              </text>
+            ),
+          )}
+        </g>
         {/* Closed pools first, so open pins sit on top where they crowd. */}
         {shut.map(({ pool, kind, id, at: [x, y] }) => {
           const works = kind === 'closed' && isWorks(pool)
@@ -337,7 +492,7 @@ export default function PoolMap({
                   </g>
                 </>
               ) : (
-                <circle cx={x} cy={y} r={5.5 * k} fill="#fff" stroke="#8a9bb0" strokeWidth={2 * k} />
+                <circle cx={x} cy={y} r={5.5 * k} fill="#fff" stroke={C.mark} strokeWidth={2 * k} />
               )}
               <text
                 x={
@@ -353,7 +508,7 @@ export default function PoolMap({
                 textAnchor={side === 'left' ? 'end' : 'start'}
                 fontSize={11 * k}
                 fontWeight="600"
-                fill="#5a6e85"
+                fill={C.label}
                 stroke="#f4f7fa"
                 strokeWidth={3.5 * k}
                 strokeLinejoin="round"
@@ -506,7 +661,7 @@ export default function PoolMap({
         </li>
         {shut.some((p) => p.kind === 'idle') && (
           <li className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full border-2 border-[#8a9bb0] bg-white" aria-hidden="true" />
+            <span className="size-2.5 rounded-full border-2 bg-white" style={{ borderColor: C.mark }} aria-hidden="true" />
             {idleLabel.charAt(0).toUpperCase() + idleLabel.slice(1)}
           </li>
         )}
@@ -526,6 +681,17 @@ export default function PoolMap({
             Construction
           </li>
         )}
+        {/* Required by OpenStreetMap's licence — see the note at the top. */}
+        <li className="text-muted">
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline-offset-2 hover:underline"
+          >
+            © OpenStreetMap
+          </a>
+        </li>
       </ul>
     </div>
   )

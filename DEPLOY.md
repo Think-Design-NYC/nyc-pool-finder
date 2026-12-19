@@ -102,14 +102,16 @@ scraper rewrites on each run.
 There is no Raspberry Pi. Only the primary Mac runs it on a schedule; the
 secondary is a dev machine that can also refresh by hand (see below).
 
-**The two Macs use differently-named checkouts** — check which machine you're on
-before assuming a path:
+**The primary is the Mac that is used most** — the job needs it awake and logged
+in. The roles swapped on 2026-12-18: the scheduled job had moved to a Mac that
+was mostly off, and refreshes were landing every one to four days, by hand.
+Check which machine you're on before assuming a path:
 
 | Machine | Repo path | Role |
 | --- | --- | --- |
 | Primary | `/Users/rshah/Claude/Projects/pool-finder-refresh/` | scheduled refresh, daily 06:00 — dedicated clone pinned to `main`, never develop here |
-| Primary | `/Users/rshah/Claude/Projects/pool-finder/` | development |
-| Secondary | `/Users/rshah/Claude/Projects/nyc-pool-finder/` | development, manual refresh |
+| Primary | `/Users/rshah/Claude/Projects/nyc-pool-finder/` | development |
+| Secondary (the former primary) | `/Users/rshah/Claude/Projects/pool-finder/` | development, manual refresh. Its old `pool-finder-refresh/` clone and LaunchAgent must stay switched off — two scheduled jobs would race each other's pushes |
 
 ### Primary — macOS launchd (daily at 06:00 local)
 
