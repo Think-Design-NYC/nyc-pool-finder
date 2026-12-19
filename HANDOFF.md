@@ -845,6 +845,16 @@ are in `docs/superpowers/specs/2026-10-27-brand-ui-redesign.md`.
     whatever already downloaded. `PAN` in the script is how far the reader can
     pan past the frame — `PoolMap.jsx` reads it as `NYC_MAP.pan`, and the
     surrounding land is drawn exactly that far.
+- **Map summary box** (added 2026-12-18): on desktop a pin click opens
+  `MapPoolBox` over the top of the map pane — the lead session's times, the
+  activity, the pool and neighbourhood, its other times as chips, then
+  "Details in list" (the old scroll-and-open) and "Full schedule &
+  directions". It exists so a reader can look at a pool without losing the
+  map. It was chosen over embedding the pool page or a hand-built panel
+  because it costs no data and almost no code: `PoolSummary`/`summaryOf()`
+  were lifted out of `PoolCard` and both the card and the box render them.
+  Don't give the box its own idea of how to summarise a pool. Phones are
+  unchanged for now; the same box could sit over the full-screen map later.
 - **News**: a dismissible one-line strip (`NewsBanner`, dismissal per story in
   localStorage) plus a tag on the story's pool card (`NEWS.poolName`/`NEWS.tag`).
 

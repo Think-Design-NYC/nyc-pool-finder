@@ -111,7 +111,7 @@ const TONE = {
   on: { bar: 'bg-open', text: 'text-open', dot: 'bg-open' },
   soon: { bar: 'bg-tile-blue', text: 'text-tile-blue', dot: 'bg-tile-blue' },
   later: { bar: 'bg-deep-end/70', text: 'text-muted', dot: 'bg-deep-end/70' },
-  done: { bar: 'bg-line', text: 'text-muted/80', dot: 'bg-line' },
+  done: { bar: 'bg-line', text: 'text-muted', dot: 'bg-line' },
   day: { bar: 'bg-tile-blue', text: 'text-muted', dot: 'bg-tile-blue' },
 }
 
@@ -135,6 +135,97 @@ function TimeBlock({ window, muted }) {
     </div>
   )
 }
+
+// What a pool's summary is built from. Shared by the card in the list and the
+// box over the map, so the two can never describe the same pool differently.
+export function summaryOf(pool) {
+  // A reopening pool is closed *now* but has a real timetable in view, so it
+  // renders its schedule and wears the amber closure note rather than the red.
+  const reopening = Boolean(pool.reopens_on)
+  const isClosed = pool.status === 'closed' && !reopening
+  const schedules = !isClosed ? (pool.schedules ?? []) : []
+  // The session the card leads with (App's leadSession), and the rest of the
+  // pool's matching times for the chips. Today's past sessions aren't chips.
+  const lead = pool.lead ?? null
+  const others = lead
+    ? lead.others.filter((s) => lead.group === 'done' || schedules.some((x) => x.time === s.time))
+    : schedules
+  return {
+    isClosed,
+    schedules,
+    lead,
+    others,
+    tone: TONE[lead?.group] ?? TONE.day,
+    // The ON NOW slot gets a soft shallow tint so it lifts from the deck
+    // without a loud color move. Every other state keeps the plain white card.
+    isLive: lead?.group === 'on',
+  }
+}
+
+// The summary itself: the lead session's time block, its status line, the
+// pool's name and where it is. `children` replaces the bare name — the list
+// card passes its expand button; the map box leaves it as text.
+export function PoolSummary({ pool, showSessionType = false, headingId, children }) {
+  const { lead, tone, isLive } = summaryOf(pool)
+  return (
+    <>
+      {lead && (
+        <>
+          <span className={`w-1 shrink-0 rounded-full ${tone.bar}`} aria-hidden="true" />
+          <TimeBlock window={lead.lead.window} muted={lead.group === 'done'} />
+        </>
+      )}
+      <div className="min-w-0 flex-1">
+        {lead?.status && (
+          <p
+            className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${tone.text}`}
+          >
+            {isLive ? (
+              <span className="relative inline-flex size-1.5" aria-hidden="true">
+                <span className="absolute inset-0 animate-live-ping rounded-full bg-open/60" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-open" />
+              </span>
+            ) : (
+              <span className={`size-1.5 rounded-full ${tone.dot}`} aria-hidden="true" />
+            )}
+            {lead.status}
+          </p>
+        )}
+        <h3 id={headingId} className="text-base font-bold leading-snug text-deep-end">
+          {children ?? pool.pool_name}
+        </h3>
+        {showSessionType && lead && (
+          <p className="text-xs text-deep-end/80">{lead.lead.session_type}</p>
+        )}
+        <p className="text-xs text-muted">
+          {cardSubtitle(pool)}
+          {pool.miles != null &&
+            ` · ${pool.miles < 10 ? pool.miles.toFixed(1) : Math.round(pool.miles)} mi`}
+        </p>
+        {/* The news strip's story, kept in context on the pool it's about —
+            still here after a reader dismisses the strip. */}
+        {NEWS.poolName === pool.pool_name && (
+          <a
+            href={NEWS.postUrl}
+            onClick={(e) => e.stopPropagation()}
+            className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-shallow px-2 py-0.5 text-[11px] font-semibold text-tile-blue hover:underline"
+          >
+            <Newspaper size={12} aria-hidden="true" />
+            {NEWS.tag} · Read report
+          </a>
+        )}
+        {/* Open is the default; only say something when it isn't. */}
+        {(pool.status !== 'open' || pool.reopens_on) && (
+          <div className="mt-1.5">
+            <StatusBadge pool={pool} />
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+
+export { TimeChips }
 
 // Cards start collapsed to the header and the session times; the pool name
 // and the arrow open the rest. Open state lives in App (one "Expand all"
@@ -168,21 +259,8 @@ export default function PoolCard({
     ? `https://maps.google.com/?q=${encodeURIComponent(`${pool.pool_name} New York NY`)}`
     : null
   const hours = loc.building_hours
-  // A reopening pool is closed *now* but has a real timetable in view, so it
-  // renders its schedule and wears the amber closure note rather than the red.
   const reopening = Boolean(pool.reopens_on)
-  const isClosed = pool.status === 'closed' && !reopening
-  const schedules = !isClosed ? (pool.schedules ?? []) : []
-  // The session the card leads with (App's leadSession), and the rest of the
-  // pool's matching times for the chips. Today's past sessions aren't chips.
-  const lead = pool.lead ?? null
-  const tone = TONE[lead?.group] ?? TONE.day
-  // The ON NOW slot gets a soft shallow tint so it lifts from the deck
-  // without a loud color move. Every other state keeps the plain white card.
-  const isLive = lead?.group === 'on'
-  const others = lead
-    ? lead.others.filter((s) => lead.group === 'done' || schedules.some((x) => x.time === s.time))
-    : schedules
+  const { isClosed, schedules, isLive, others } = summaryOf(pool)
 
   return (
     <article
@@ -199,65 +277,16 @@ export default function PoolCard({
           open ? 'border-b border-line/60' : ''
         }`}
       >
-        {lead && (
-          <>
-            <span className={`w-1 shrink-0 rounded-full ${tone.bar}`} aria-hidden="true" />
-            <TimeBlock window={lead.lead.window} muted={lead.group === 'done'} />
-          </>
-        )}
-        <div className="min-w-0 flex-1">
-          {lead?.status && (
-            <p
-              className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${tone.text}`}
-            >
-              {isLive ? (
-                <span className="relative inline-flex size-1.5" aria-hidden="true">
-                  <span className="absolute inset-0 animate-live-ping rounded-full bg-open/60" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-open" />
-                </span>
-              ) : (
-                <span className={`size-1.5 rounded-full ${tone.dot}`} aria-hidden="true" />
-              )}
-              {lead.status}
-            </p>
-          )}
-          <h3 className="text-base font-bold leading-snug text-deep-end">
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={bodyId}
-              className="rounded text-left group-hover:text-tile-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-tile-blue"
-            >
-              {pool.pool_name}
-            </button>
-          </h3>
-          {showSessionType && lead && (
-            <p className="text-xs text-deep-end/80">{lead.lead.session_type}</p>
-          )}
-          <p className="text-xs text-muted">
-            {cardSubtitle(pool)}
-            {pool.miles != null &&
-              ` · ${pool.miles < 10 ? pool.miles.toFixed(1) : Math.round(pool.miles)} mi`}
-          </p>
-          {/* The news strip's story, kept in context on the pool it's about —
-              still here after a reader dismisses the strip. */}
-          {NEWS.poolName === pool.pool_name && (
-            <a
-              href={NEWS.postUrl}
-              onClick={(e) => e.stopPropagation()}
-              className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-shallow px-2 py-0.5 text-[11px] font-semibold text-tile-blue hover:underline"
-            >
-              <Newspaper size={12} aria-hidden="true" />
-              {NEWS.tag} · Read report
-            </a>
-          )}
-          {/* Open is the default; only say something when it isn't. */}
-          {(pool.status !== 'open' || pool.reopens_on) && (
-            <div className="mt-1.5">
-              <StatusBadge pool={pool} />
-            </div>
-          )}
-        </div>
+        <PoolSummary pool={pool} showSessionType={showSessionType}>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={bodyId}
+            className="rounded text-left group-hover:text-tile-blue focus:outline-none focus-visible:ring-2 focus-visible:ring-tile-blue"
+          >
+            {pool.pool_name}
+          </button>
+        </PoolSummary>
         <span className="-mr-1 self-start rounded-full p-0.5 text-muted/80 group-hover:bg-deck group-hover:text-tile-blue">
           <ChevronDown
             size={20}

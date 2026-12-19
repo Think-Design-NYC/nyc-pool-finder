@@ -13,6 +13,7 @@ import ClosedPoolList from './components/ClosedPoolList'
 import PoolDirectory from './components/PoolDirectory'
 import UpdatePrompt from './components/UpdatePrompt'
 import PoolMap from './components/PoolMap'
+import MapPoolBox from './components/MapPoolBox'
 import {
   getBorough,
   BOROUGH_ORDER,
@@ -157,6 +158,14 @@ export default function App() {
     requestAnimationFrame(() =>
       document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
     )
+  }, [])
+  // Desktop only: a pin opens a summary box over the map instead of scrolling
+  // the list away from under the reader. (Below lg the map is full screen and
+  // a pin still closes it and goes to the card.)
+  const [boxId, setBoxId] = useState(null)
+  const openBox = useCallback((id) => {
+    setSelectedId(id)
+    setBoxId(id)
   }, [])
   const toggleCard = useCallback((id) => {
     setOpenCards((prev) => {
@@ -592,6 +601,11 @@ export default function App() {
     [searching, selectedBorough],
   )
   const idleLabel = activityActive ? `no ${selectedActivity.toLowerCase()}` : 'no sessions'
+  // The pool in the map's summary box. Looked up fresh each render, so a
+  // filter change that drops the pool from the map closes the box with it.
+  const boxPool = boxId
+    ? [...cityPools, ...closedPools, ...mapIdle].find((p) => poolAnchorId(p) === boxId) ?? null
+    : null
 
   // One control for the grid: "Expand all" until every visible card is open.
   const visibleIds = visiblePools.map(poolAnchorId)
@@ -821,11 +835,27 @@ export default function App() {
               idle={mapIdle}
               idleLabel={idleLabel}
               highlightId={hoverId ?? selectedId}
-              onSelectPool={selectPool}
+              onSelectPool={openBox}
               you={origin}
               youLabel={zipAt ? zip : 'YOU'}
               className="h-full"
             />
+            {boxPool && (
+              <MapPoolBox
+                pool={boxPool}
+                href={poolHref(boxPool, slugs)}
+                emptyLabel={`${idleLabel.charAt(0).toUpperCase()}${idleLabel.slice(1)} ${dayPhrase(selectedDay)}.`}
+                onClose={() => setBoxId(null)}
+                onShowInList={
+                  groupedPools.some((g) => g.pools.some((p) => p.pool_name === boxPool.pool_name))
+                    ? () => {
+                        setBoxId(null)
+                        selectPool(boxId)
+                      }
+                    : null
+                }
+              />
+            )}
           </div>
         </aside>
       </div>
