@@ -39,11 +39,11 @@ export default function SeoContent({ pools, openNames }) {
       <h3 className="mt-6 text-sm font-bold text-deep-end">
         What a Recreation Center membership costs
       </h3>
-      <p className="mt-1 text-xs text-muted/80">As of {MEMBERSHIP_CHECKED}</p>
+      <p className="mt-1 text-xs text-muted">As of {MEMBERSHIP_CHECKED}</p>
       <div className="mt-2 max-w-2xl overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-wide text-muted/80">
+            <tr className="border-b border-line text-xs uppercase tracking-wide text-muted">
               <th scope="col" className="py-2 pr-4 font-semibold">Who</th>
               <th scope="col" className="py-2 font-semibold">Cost</th>
             </tr>
@@ -55,7 +55,7 @@ export default function SeoContent({ pools, openNames }) {
                 <td className="py-2">
                   <span className="font-semibold text-deep-end">{tier.price}</span>
                   {tier.note && (
-                    <span className="block text-xs text-muted/80">{tier.note}</span>
+                    <span className="block text-xs text-muted">{tier.note}</span>
                   )}
                 </td>
               </tr>
@@ -96,7 +96,7 @@ export default function SeoContent({ pools, openNames }) {
         ))}
       </dl>
 
-      <p className="mt-8 text-xs text-muted/80">
+      <p className="mt-8 text-xs text-muted">
         Schedules are scraped from{' '}
         <a
           href="https://www.nycgovparks.org/facilities/indoor-pools"

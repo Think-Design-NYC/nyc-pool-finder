@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { ChevronsDownUp, ChevronsUpDown, List, Map as MapIcon, Phone } from 'lucide-react'
 import CallAheadNote from './components/CallAheadNote'
 import LogoMark from './components/LogoMark'
@@ -155,10 +155,44 @@ export default function App() {
     setSelectedId(id)
     setMapOpen(false)
     setOpenCards((prev) => new Set(prev).add(id))
-    requestAnimationFrame(() =>
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }),
-    )
+    requestAnimationFrame(() => {
+      const card = document.getElementById(id)
+      card?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // Keyboard focus follows to the card, so the next Tab continues from it
+      // rather than from wherever the map was left.
+      card?.querySelector('button')?.focus({ preventScroll: true })
+    })
   }, [])
+  // The phone map is a full-screen dialog (WCAG 2.4.3, 2.4.11): focus moves
+  // into it, Esc closes it, the page behind can't take focus while it covers
+  // everything, and focus returns to the Map button when it closes without a
+  // pool being picked.
+  const mapDialogRef = useRef(null)
+  const mapButtonRef = useRef(null)
+  const listButtonRef = useRef(null)
+  const closeMap = useCallback(() => {
+    setMapOpen(false)
+    requestAnimationFrame(() => mapButtonRef.current?.focus())
+  }, [])
+  useEffect(() => {
+    if (!mapOpen) return
+    const dialog = mapDialogRef.current
+    const behind = [...(dialog?.parentElement?.children ?? [])].filter((el) => el !== dialog)
+    behind.forEach((el) => el.setAttribute('inert', ''))
+    listButtonRef.current?.focus()
+    const onKey = (e) => e.key === 'Escape' && closeMap()
+    document.addEventListener('keydown', onKey)
+    // The dialog only exists below lg; if the window grows past it, close,
+    // or the page would stay inert behind a dialog nobody can see.
+    const wide = window.matchMedia('(min-width: 1024px)')
+    const onWide = () => wide.matches && setMapOpen(false)
+    wide.addEventListener('change', onWide)
+    return () => {
+      behind.forEach((el) => el.removeAttribute('inert'))
+      document.removeEventListener('keydown', onKey)
+      wide.removeEventListener('change', onWide)
+    }
+  }, [mapOpen, closeMap])
   // Desktop only: a pin opens a summary box over the map instead of scrolling
   // the list away from under the reader. (Below lg the map is full screen and
   // a pin still closes it and goes to the card.)
@@ -669,7 +703,12 @@ export default function App() {
             </p>
           )}
           <div className="lg:flex lg:items-end lg:justify-between lg:gap-6">
-            <div className="min-w-0">
+            {/* A status region: picking a filter rewrites this sentence ("Lap
+                swim at 5 pools on Monday"), and a screen reader user should
+                hear the result without hunting for it (WCAG 4.1.3). It only
+                speaks when the words change, not on the minute-by-minute
+                re-render. */}
+            <div className="min-w-0" role="status" aria-atomic="true">
               {/* Time-relative, so React-only: the fallback can't know "now". */}
               <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
                 {shownHeadline.title}
@@ -863,6 +902,7 @@ export default function App() {
       {/* Below lg: the mockup's floating Map button, and the map full screen. */}
       {!mapOpen && (
         <button
+          ref={mapButtonRef}
           type="button"
           onClick={() => setMapOpen(true)}
           className="fixed bottom-5 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-deep-end px-6 py-3 text-sm font-semibold text-white shadow-lg lg:hidden"
@@ -872,7 +912,13 @@ export default function App() {
         </button>
       )}
       {mapOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-label="Map of pools">
+        <div
+          ref={mapDialogRef}
+          className="fixed inset-0 z-40 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Map of pools"
+        >
           <PoolMap
             pools={cityPools}
             focus={mapFocus}
@@ -887,8 +933,9 @@ export default function App() {
             className="h-full"
           />
           <button
+            ref={listButtonRef}
             type="button"
-            onClick={() => setMapOpen(false)}
+            onClick={closeMap}
             className="absolute bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-deep-end px-6 py-3 text-sm font-semibold text-white shadow-lg"
           >
             <List size={16} aria-hidden="true" />
@@ -905,7 +952,7 @@ export default function App() {
 
       {/* Mirrored in the SEO fallback (vite-plugin-seo.js) — if this changes,
           change it there too or crawlers see different markup than visitors. */}
-      <footer className="mx-auto mt-10 max-w-6xl border-t border-line pt-4 text-xs text-muted/80">
+      <footer className="mx-auto mt-10 max-w-6xl border-t border-line pt-4 text-xs text-muted">
         <img
           src="/qr-code.svg"
           alt="QR code for pools.thinkdesign.com"

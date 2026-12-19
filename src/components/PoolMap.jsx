@@ -28,7 +28,8 @@ import { formatClock, poolAnchorId, shortPoolName } from '../utils'
 // opens it).
 
 const PIN = {
-  on: { fill: '#10976a', text: '#fff' },
+  // Darker than the brand green: white 12px text on #10976a is 3.7:1, this is 5.9:1.
+  on: { fill: '#0b7350', text: '#fff' },
   soon: { fill: '#1668e3', text: '#fff' },
   later: { fill: '#0b2a4a', text: '#fff' },
   day: { fill: '#0b2a4a', text: '#fff' },
@@ -344,6 +345,39 @@ export default function PoolMap({
     el.addEventListener('wheel', wheel, { passive: false })
     return () => el.removeEventListener('wheel', wheel)
   }, [zoomAt])
+  // Everything the map does with a drag or a wheel it also does without
+  // (WCAG 2.1.1 keyboard, 2.5.7 dragging): arrow keys pan and + / - zoom when
+  // the map or a pin has focus, 0 shows the whole city, and a double-click
+  // zooms in on the spot — so zooming out and double-clicking reaches anywhere.
+  const onKeyDown = (e) => {
+    const [x, y, w] = current.current
+    const step = w * 0.18
+    const move = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key]
+    if (move) apply(clamp([x + move[0], y + move[1], w]))
+    else if (e.key === '+' || e.key === '=') zoomAt(0.7)
+    else if (e.key === '-' || e.key === '_') zoomAt(1 / 0.7)
+    else if (e.key === '0') apply(whole)
+    else return
+    e.preventDefault()
+  }
+  const onDoubleClick = (e) => {
+    const box = svgRef.current?.getBoundingClientRect()
+    if (box) zoomAt(0.6, e.clientX - box.left, e.clientY - box.top)
+  }
+  // Only pins inside the frame are Tab stops. A pin outside it is clipped
+  // from view but still sits somewhere in the page's geometry, so focusing it
+  // made the browser scroll the whole page to a spot with nothing to see
+  // (WCAG 2.4.7, 2.4.11). To reach a far pin, move the map — arrow keys, or 0
+  // for the whole city — and Tab again; every pool is also in the list.
+  const tabbable = ([px, py]) => (px >= vx && px <= vx + vw && py >= vy && py <= vy + vh ? 0 : -1)
+  // A pin right at the edge is nudged fully into the frame when it takes focus.
+  const reveal = ([px, py]) => {
+    const [x, y, w] = current.current
+    const h = w * aspect
+    const pad = 40 * (w / size.w)
+    if (px < x + pad || px > x + w - pad || py < y + pad || py > y + h - pad)
+      apply(clamp([px - w / 2, py - h / 2, w]))
+  }
   const select = (id) => {
     if (!drag.current.moved) onSelectPool(id)
   }
@@ -358,10 +392,15 @@ export default function PoolMap({
         viewBox={`${vx} ${vy} ${vw} ${vh}`}
         preserveAspectRatio="xMidYMid meet"
         onPointerDown={onPointerDown}
+        onKeyDown={onKeyDown}
+        onDoubleClick={onDoubleClick}
         style={{ touchAction: 'none' }}
-        className="block h-full w-full cursor-grab select-none active:cursor-grabbing"
-        role="img"
-        aria-label={`Map of ${placed.length} pools`}
+        className="block h-full w-full cursor-grab select-none active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tile-blue"
+        // A group, not an image: role="img" would hide the pins inside it
+        // from assistive technology, and they are buttons.
+        role="group"
+        tabIndex={0}
+        aria-label={`Map of ${placed.length + shut.length} pools. Arrow keys move the map, plus and minus zoom, zero shows the whole city.`}
       >
         {/* The base map, bottom up: the land around the city and the rivers
             that cut it, the boroughs, parks, lakes, subway. Decorative — the
@@ -474,15 +513,16 @@ export default function PoolMap({
             <g
               key={id}
               role="button"
-              tabIndex={0}
-              aria-label={
-                kind === 'closed'
-                  ? `${pool.pool_name}: closed${pool.closure_reason ? ` ${pool.closure_reason}` : ''}`
-                  : `${pool.pool_name}: ${idleLabel}`
-              }
+              tabIndex={tabbable([x, y])}
+              // Starts with the label as drawn ("Hansborough · closed"), so
+              // speech-input users can say what they see (WCAG 2.5.3).
+              aria-label={`${name} · ${suffix}${
+                kind === 'closed' && pool.closure_reason ? ` ${pool.closure_reason}` : ''
+              }`}
               onClick={() => select(id)}
+              onFocus={() => reveal([x, y])}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectPool(id)}
-              className="cursor-pointer focus:outline-none"
+              className="map-pin cursor-pointer"
             >
               {kind === 'closed' ? (
                 <>
@@ -564,11 +604,13 @@ export default function PoolMap({
             <g
               key={id}
               role="button"
-              tabIndex={0}
-              aria-label={`${pool.pool_name}: ${pool.lead.status ?? label}`}
+              tabIndex={tabbable([x, y])}
+              // Starts with the pin as drawn ("7:00 Chelsea") — WCAG 2.5.3.
+              aria-label={`${label} ${name}${pool.lead.status ? ` — ${pool.lead.status}` : ''}`}
               onClick={() => select(id)}
+              onFocus={() => reveal([x, y])}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onSelectPool(id)}
-              className="cursor-pointer focus:outline-none"
+              className="map-pin cursor-pointer"
             >
               <circle cx={x} cy={y} r={3 * k} fill={tone.stroke ?? tone.fill} />
               <rect
@@ -593,6 +635,9 @@ export default function PoolMap({
               >
                 {label}
               </text>
+              {/* A real space between the two labels, so the pin's text reads
+                  "7:00 Chelsea" to software as it does to the eye — the
+                  accessible name above has to contain it (WCAG 2.5.3). */}{' '}
               {/* The pool's name beside its pill, haloed so it reads over
                   shorelines and borough labels. */}
               <text

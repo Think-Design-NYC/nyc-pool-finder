@@ -69,8 +69,10 @@ function ScheduleRow({ schedule, pool, href }) {
               <a
                 href={icsHref(event)}
                 download={icsFilename(event)}
-                className="font-medium text-tile-blue hover:underline"
-                aria-label={`Add ${schedule.session_type}, ${dayStamp(schedule)} ${schedule.time}, to your calendar`}
+                // Underlined: it sits inside a line of text, and colour alone
+                // must not be what marks a link (WCAG 1.4.1).
+                className="font-medium text-tile-ink underline underline-offset-2"
+                aria-label={`Add to calendar: ${schedule.session_type}, ${dayStamp(schedule)} ${schedule.time}`}
               >
                 Add to calendar
               </a>
@@ -78,7 +80,7 @@ function ScheduleRow({ schedule, pool, href }) {
           )}
         </span>
         {/* Lane swim times are the hero — big and bold */}
-        <span className="font-mono text-base font-medium text-tile-blue">{schedule.time}</span>
+        <span className="font-mono text-base font-medium text-tile-ink">{schedule.time}</span>
       </div>
       {schedule.notes && <p className="mt-1 text-xs italic text-muted">{schedule.notes}</p>}
     </li>
@@ -108,7 +110,7 @@ function TimeChips({ schedules }) {
 
 // Colour of the lead session's bar and status line, by result group.
 const TONE = {
-  on: { bar: 'bg-open', text: 'text-open', dot: 'bg-open' },
+  on: { bar: 'bg-open', text: 'text-open-ink', dot: 'bg-open' },
   soon: { bar: 'bg-tile-blue', text: 'text-tile-blue', dot: 'bg-tile-blue' },
   later: { bar: 'bg-deep-end/70', text: 'text-muted', dot: 'bg-deep-end/70' },
   done: { bar: 'bg-line', text: 'text-muted', dot: 'bg-line' },
@@ -208,7 +210,7 @@ export function PoolSummary({ pool, showSessionType = false, headingId, children
           <a
             href={NEWS.postUrl}
             onClick={(e) => e.stopPropagation()}
-            className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-shallow px-2 py-0.5 text-[11px] font-semibold text-tile-blue hover:underline"
+            className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-shallow px-2 py-0.5 text-[11px] font-semibold text-tile-ink hover:underline"
           >
             <Newspaper size={12} aria-hidden="true" />
             {NEWS.tag} · Read report
@@ -287,7 +289,7 @@ export default function PoolCard({
             {pool.pool_name}
           </button>
         </PoolSummary>
-        <span className="-mr-1 self-start rounded-full p-0.5 text-muted/80 group-hover:bg-deck group-hover:text-tile-blue">
+        <span className="-mr-1 self-start rounded-full p-0.5 text-muted group-hover:bg-deck group-hover:text-tile-blue">
           <ChevronDown
             size={20}
             aria-hidden="true"
@@ -349,7 +351,7 @@ export default function PoolCard({
           <div className="space-y-1.5 text-sm text-muted">
             {address && (
               <p className="flex items-start gap-2">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-muted/80" />
+                <MapPin size={16} className="mt-0.5 shrink-0 text-muted" />
                 <span>
                   {mapsUrl ? (
                     <a
@@ -364,10 +366,10 @@ export default function PoolCard({
                     loc.address
                   )}
                   {loc.cross_streets && (
-                    <span className="text-muted/80"> ({loc.cross_streets})</span>
+                    <span className="text-muted"> ({loc.cross_streets})</span>
                   )}
                   {(loc.city || loc.zip_code) && (
-                    <span className="block text-muted/80">
+                    <span className="block text-muted">
                       {[loc.city, loc.state].filter(Boolean).join(', ')} {loc.zip_code}
                     </span>
                   )}
@@ -376,13 +378,13 @@ export default function PoolCard({
             )}
             {loc.nearest_subway && (
               <p className="flex items-start gap-2">
-                <TrainFront size={16} className="mt-0.5 shrink-0 text-muted/80" />
+                <TrainFront size={16} className="mt-0.5 shrink-0 text-muted" />
                 <span>{loc.nearest_subway}</span>
               </p>
             )}
             {pool.phone && (
               <p className="flex items-center gap-2">
-                <Phone size={16} className="shrink-0 text-muted/80" />
+                <Phone size={16} className="shrink-0 text-muted" />
                 <a
                   href={`tel:${pool.phone.replace(/[^+\d]/g, '')}`}
                   className="font-medium text-tile-blue hover:underline"
@@ -393,7 +395,7 @@ export default function PoolCard({
             )}
             {href && (
               <p className="flex items-center gap-2">
-                <CalendarDays size={16} className="shrink-0 text-muted/80" />
+                <CalendarDays size={16} className="shrink-0 text-muted" />
                 <a href={href} className="font-medium text-tile-blue hover:underline">
                   Full schedule &amp; directions
                 </a>
@@ -448,7 +450,7 @@ export default function PoolCard({
               href={pool.schedule_pdf || pool.url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-xs font-medium text-muted/80 hover:text-tile-blue"
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-tile-blue"
             >
               <Clock size={12} />
               Check latest schedule on {officialPage(pool).host}

@@ -33,7 +33,7 @@ export default function NewsBanner() {
           </strong>{' '}
           <a
             href={NEWS.postUrl}
-            className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-tile-blue hover:underline"
+            className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-tile-ink hover:underline"
           >
             {NEWS.postLabel}
             <ArrowRight size={14} aria-hidden="true" />

@@ -168,7 +168,7 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-back{display:inline-block;font-size:.85rem;color:rgba(255,255,255,.8)!important;text-decoration:none}
 .pp-back:hover{text-decoration:underline}
 .pp h1{font-family:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.05;margin:.6rem 0 .5rem;letter-spacing:-.025em}
-.pp-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;font-size:.9rem;color:rgba(255,255,255,.8);margin:0}
+.pp .pp-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;font-size:.9rem;color:rgba(255,255,255,.85);margin:0}
 .pp-badge{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;background:rgba(255,255,255,.1);padding:.2rem .7rem;font-size:.78rem;color:rgba(255,255,255,.88)}
 .pp-badge i{width:.4rem;height:.4rem;border-radius:50%;background:#10976a}
 .pp-hero-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem}
@@ -184,11 +184,11 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-open{background:#d1fae5;color:#065f46}
 .pp-closed{background:#fee2e2;color:#991b1b}
 .pp-soon{background:#fef3c7;color:#92400e}
-.pp-news{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:#d6f1fa;padding:.2rem .7rem;font-size:.78rem;font-weight:600;color:#1668e3!important;text-decoration:none}
-.pp-body{display:grid;gap:1.25rem;padding-top:1.5rem;padding-bottom:2rem}
+.pp-news{display:inline-flex;align-items:center;gap:.35rem;border-radius:999px;background:#d6f1fa;padding:.2rem .7rem;font-size:.78rem;font-weight:600;color:#145fd3!important;text-decoration:none}
+.pp-body{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding-top:1.5rem;padding-bottom:2rem}
 @media (min-width:960px){.pp-body{grid-template-columns:minmax(0,1fr) 22rem;align-items:start}.pp-only-sm{display:none!important}}
 @media (max-width:959px){.pp-only-lg{display:none!important}}
-.pp-col{display:grid;gap:1.25rem;min-width:0}
+.pp-col{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;min-width:0}
 .pp-card{background:#fff;border:1px solid #dce4ec;border-radius:1rem;padding:1.1rem 1.25rem}
 .pp-card h2{font-size:1.05rem;margin:0 0 .75rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .pp-card h2 small{font-size:.78rem;font-weight:400;color:#5a6e85}
@@ -210,9 +210,9 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-tl-row > b{font-size:.85rem;font-weight:600}
 .pp-tl-track{position:relative;height:2.4rem;background:repeating-linear-gradient(to right,#eef2f5 0,#eef2f5 1px,transparent 1px,transparent 12.5%)}
 .pp-bar{position:absolute;top:.35rem;bottom:.35rem;border-radius:.4rem;padding:0 .4rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.68rem;line-height:1.7rem;overflow:hidden;white-space:nowrap;color:#fff}
-.pp-bar.is-done{opacity:.45}
+.pp-bar.is-done{background:#e8edf2!important;color:#4f6278!important}
 .pp-now{position:absolute;top:1.2rem;bottom:0;width:2px;background:#f2542d;margin-left:calc(8.5rem - 1px)}
-.pp-now span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:.3rem;background:#f2542d;color:#fff;font-family:'DM Mono',ui-monospace,monospace;font-size:.68rem;padding:0 .3rem;white-space:nowrap}
+.pp-now span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-radius:.3rem;background:#c93c1a;color:#fff;font-family:'DM Mono',ui-monospace,monospace;font-size:.68rem;padding:0 .3rem;white-space:nowrap}
 .pp-tl-wrap{position:relative;padding-bottom:1.6rem}
 .pp-list{list-style:none;margin:0;padding:0}
 .pp-list li{display:grid;grid-template-columns:.25rem 8.6rem 1fr auto;gap:.6rem;align-items:center;padding:.55rem .25rem;border-bottom:1px solid #eef2f5;color:#0b2a4a}
@@ -224,10 +224,11 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-list li.is-done{color:#5a6e85}
 .pp-list li.is-done .k{font-weight:500}
 .pp-list li.is-on{background:#e3f6ee;border-radius:.4rem}
-.pp-list li.is-on .pp-state{color:#10976a}
+.pp-list li.is-on .pp-state{color:#0b7350}
 .pp-week-l{list-style:none;margin:0;padding:0}
 .pp-week-l li{display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem;align-items:center;padding:.45rem .5rem;border-radius:.5rem}
-.pp-week-l li:first-child{background:#d6f1fa}
+.pp-week-l li:first-child{background:#d6f1fa;color:#0b2a4a}
+.pp-week-l li:first-child .pp-none{color:#4f6278}
 .pp-week-l b{font-size:.88rem}
 .pp-chip{display:inline-block;margin:.15rem .3rem .15rem 0;border-radius:.4rem;background:#f4f7fa;border:1px solid #dce4ec;padding:.05rem .45rem;font-family:'DM Mono',ui-monospace,monospace;font-size:.8rem;color:#0b2a4a}
 .pp-none{font-family:'DM Mono',ui-monospace,monospace;font-size:.8rem;color:#5a6e85}
@@ -239,7 +240,7 @@ body{margin:0;background:#f4f7fa;font-family:'Instrument Sans',ui-sans-serif,sys
 .pp-un .t{font-family:'DM Mono',ui-monospace,monospace;font-size:1.15rem;line-height:1.2;min-width:4.6rem}
 .pp-un .t small{display:block;font-size:.72rem;color:#5a6e85}
 .pp-un .s{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1668e3}
-.pp-un li.is-on .s{color:#10976a}
+.pp-un li.is-on .s{color:#0b7350}
 .pp-un .k{font-weight:700;font-size:.92rem}
 .pp-cal{display:inline-block;margin-top:.15rem;font-size:.74rem;font-weight:600;text-decoration:none}
 .pp-cal:hover{text-decoration:underline}
@@ -278,13 +279,15 @@ const BUCKET_ORDER = [
   'Lap Swim',
 ]
 const ROW_ORDER = ['Lap Swim', 'Open Swim', ...BUCKET_ORDER.slice(0, 6), 'Other']
+// [bar colour, label colour]. Every pair is at least 4.5:1 — the labels are
+// 11px text, so WCAG AA applies in full. Check any new pair before adding it.
 const BUCKET_STYLE = {
   'Lap Swim': ['#1668e3', '#fff'],
   'Open Swim': ['#0b2a4a', '#fff'],
   'Family Swim': ['#f5b83d', '#0b2a4a'],
   'Children/Teen Swim': ['#8ec5ff', '#0b2a4a'],
-  'Learn to Swim': ['#7c8fd6', '#fff'],
-  'Water Exercise': ['#10976a', '#fff'],
+  'Learn to Swim': ['#5466bd', '#fff'],
+  'Water Exercise': ['#0b7350', '#fff'],
   'Swim Team': ['#5a6e85', '#fff'],
   'Water Polo': ['#5a6e85', '#fff'],
   Other: ['#b8c6d4', '#0b2a4a'],
@@ -571,7 +574,7 @@ function mapHtml(pool) {
     <image href="/nyc-map.svg" x="0" y="0" width="${NYC_MAP.width}" height="${NYC_MAP.height}" />
     ${stationLabels(x, y, taken)}
     <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#f2542d" />
-    <rect x="${(x - lw / 2).toFixed(1)}" y="${(y - 13).toFixed(1)}" width="${lw.toFixed(1)}" height="9" rx="4.5" fill="#f2542d" stroke="#fff" stroke-width=".8" />
+    <rect x="${(x - lw / 2).toFixed(1)}" y="${(y - 13).toFixed(1)}" width="${lw.toFixed(1)}" height="9" rx="4.5" fill="#c93c1a" stroke="#fff" stroke-width=".8" />
     <text x="${x.toFixed(1)}" y="${(y - 8.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="5.2" font-weight="700" fill="#fff" font-family="'Instrument Sans',sans-serif">${esc(label)}</text>
   </svg>
   <p class="pp-map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" rel="nofollow">OpenStreetMap</a> contributors</p>`

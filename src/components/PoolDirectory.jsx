@@ -36,7 +36,7 @@ export default function PoolDirectory({ pools, slugs }) {
               ) : (
                 <span className="font-medium text-deep-end">{pool.pool_name}</span>
               )}
-              <span className="text-muted/80">
+              <span className="text-muted">
                 {' '}
                 · {getBorough(pool)} · {statusLabel(pool)}
               </span>

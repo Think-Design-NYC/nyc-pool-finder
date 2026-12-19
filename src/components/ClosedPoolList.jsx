@@ -40,7 +40,7 @@ export default function ClosedPoolList({ pools, slugs = null }) {
                   pool.pool_name
                 )}
               </span>
-              <span className="text-xs font-medium uppercase tracking-wide text-muted/80">
+              <span className="text-xs font-medium uppercase tracking-wide text-muted">
                 {getBorough(pool)}
               </span>
             </div>

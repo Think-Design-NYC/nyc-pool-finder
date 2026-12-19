@@ -33,7 +33,7 @@ function PillRow({ options, selected, onSelect, activeClass = 'bg-deep-end text-
               selected === value
                 ? activeClass
                 : muted
-                  ? 'bg-white/50 text-muted/60 ring-1 ring-inset ring-line/60 hover:bg-white'
+                  ? 'border border-dashed border-muted/50 bg-white/50 text-muted hover:bg-white'
                   : 'bg-white text-deep-end ring-1 ring-inset ring-line hover:bg-deck'
             }`}
           >

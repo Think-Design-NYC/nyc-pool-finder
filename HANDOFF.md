@@ -858,6 +858,77 @@ are in `docs/superpowers/specs/2026-10-27-brand-ui-redesign.md`.
 - **News**: a dismissible one-line strip (`NewsBanner`, dismissal per story in
   localStorage) plus a tag on the story's pool card (`NEWS.poolName`/`NEWS.tag`).
 
+### Accessibility (WCAG 2.2 AA, audited 2026-12-18)
+
+The site is held to WCAG 2.2 level AA. On 2026-12-18 it was audited and every
+failure found was fixed.
+
+**What was checked**
+
+- *Automated:* `npm run audit:a11y` (`scripts/a11y-audit.mjs`) runs axe-core
+  with the WCAG 2.0/2.1/2.2 A and AA rules over 38 page states: the homepage
+  on desktop and phone with cards open, the map box open, the phone map, the
+  day picker, an empty result, the no-JS fallback; all 14 pool pages; the
+  privacy page and the news article. Some states run with the clock forced to
+  mid-morning and mid-afternoon, because the "on now" colours only exist while
+  a session is running — a first scan at 10 pm passed the green "On now" text
+  that fails at 3.7:1. Result after the fixes: 0 violations.
+- *By hand (scripted keyboard and layout probes):* Tab order and a visible
+  focus indicator on every stop; nothing scrolling sideways at 320 px; inline
+  links not marked by colour alone; heading order; motion.
+
+**What was fixed**
+
+- *Contrast:* muted text at 80% opacity (3.3–3.5:1, ~270 places) is now full
+  `text-muted`; greyed borough pills, which are still clickable, are readable
+  with a dashed outline instead of pale; green and blue small text use the
+  darker `--color-open-ink` / `--color-tile-ink`; the "on now" map pin is the
+  darker green behind its white time; on pool pages the hero subtitle (a CSS
+  specificity bug had it grey on navy at 2.8:1), the timeline bars (finished
+  sessions were faded to 45% opacity, text included), two bar colours, the
+  now-line tag and the pool's name tag on its map.
+- *Map:* keyboard operable (arrow keys pan, + / − zoom, 0 whole city);
+  double-click zooms in on the spot, so nothing needs a drag; pins show a
+  focus ring; only pins inside the frame are Tab stops (focusing a clipped,
+  out-of-frame pin made the browser scroll the page to nowhere); the SVG is a
+  `group`, not an `img`, so its buttons are exposed; pin names start with the
+  text drawn on them.
+- *Phone map:* now a real modal dialog — focus moves in, Esc closes, the page
+  behind is `inert`, focus returns to the Map button.
+- *Announcements:* the header sentence is a `role="status"` region, so a
+  filter change is spoken.
+- *Motion:* the "on now" dot pulses three times and stops, and not at all
+  under `prefers-reduced-motion`.
+- *Layout:* pool pages no longer scroll sideways at 320 px; `scroll-padding`
+  keeps a focused control out from under the pinned filter bar and the
+  floating Map button.
+- *Links:* "Add to calendar" is underlined (it sits inside a line of text) and
+  its accessible name starts with those words.
+
+**What was not checked** — say so if asked whether the site "is compliant":
+a real screen reader (VoiceOver, NVDA); Safari and Firefox; a physical phone;
+text-spacing overrides (1.4.12) and 200% browser zoom beyond the 320 px reflow
+test; the PDF and external pages the site links to. axe also marks ~20–60
+items per page "needs review" where it cannot compute a background (text over
+the map, the timeline bars); those were resolved by calculation — the map's
+by `make_map.py`, which refuses to write a failing colour, the bars by the
+pairs in `BUCKET_STYLE` — not by eye.
+
+**Rules that keep it passing**
+
+- Text and white-on-colour labels: `text-muted` at full opacity,
+  `text-open-ink`, `text-tile-ink`. Never `text-open`, an opacity-reduced
+  text colour, or brand blue on a tinted surface. The static pages repeat
+  these by hex (`#0b7350`, `#145fd3`, `#4f6278` on tints, `#c93c1a` behind
+  white text where the brand red was).
+- A control that can be clicked must be readable; only a truly `disabled`
+  one may be pale.
+- Anything that moves stops by itself within five seconds.
+- A new interactive SVG element needs the `map-pin` class (focus ring) and an
+  accessible name that begins with its visible text.
+- Run `npm run audit:a11y` after touching colours, markup or the map — and
+  remember it cannot test the keyboard.
+
 ### Pool pages (redesigned 2026-10-27)
 
 `pool-page.js` follows the "Pool detail v4" mockup: navy header with a stats

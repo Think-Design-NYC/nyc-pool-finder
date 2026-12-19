@@ -12,8 +12,39 @@
     opacity: 0;
   }
 }
+/* Three pulses, then still. WCAG 2.2.2 wants anything that moves for more
+   than five seconds to be pausable; a dot that settles needs no control. And
+   none at all for a reader who has asked for reduced motion. */
 @utility animate-live-ping {
-  animation: live-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation: live-ping 1.6s cubic-bezier(0, 0, 0.2, 1) 3;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Map pins are SVG groups, which Tailwind's ring utilities can't outline.
+   Keyboard focus must be visible (WCAG 2.4.7). */
+.map-pin:focus {
+  outline: none;
+}
+.map-pin:focus-visible {
+  outline: 2.5px solid var(--color-tile-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The filter bar is pinned to the top; without this a control that takes
+   keyboard focus can scroll into view underneath it (WCAG 2.4.11). */
+html {
+  scroll-padding-top: calc(var(--filters-h, 7rem) + 0.75rem);
+}
+/* Below lg the floating Map button sits over the bottom of the page; keep a
+   focused link from scrolling to rest underneath it. */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
 }
 
 /* Brand palette from the Figma "Pool Finder — Brand + UI" file (v4 tokens).
@@ -28,7 +59,14 @@
   --color-deck: #f4f7fa; /* page background */
   --color-line: #dce4ec; /* borders and dividers */
   --color-muted: #5a6e85; /* secondary text */
-  --color-open: #10976a; /* open status */
+  --color-open: #10976a; /* open status: dots, bars and fills only */
+  /* AA text colours. The brand green and blue are too light to be read as
+     small text everywhere they are used: green fails on white (3.7:1), blue
+     fails on the tinted surfaces (4.3:1 on shallow). These are the same hues,
+     darkened until they pass 4.5:1 on white, deck, shallow and the pale
+     green "on now" tint — use them for any text or white-on-colour label. */
+  --color-open-ink: #0b7350;
+  --color-tile-ink: #145fd3;
 
   /* Faces are declared in public/fonts/fonts.css, linked from index.html. */
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;

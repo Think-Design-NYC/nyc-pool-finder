@@ -47,7 +47,7 @@ export default function UpdatePrompt() {
       <button
         onClick={() => setNeedRefresh(false)}
         aria-label="Dismiss"
-        className="shrink-0 text-muted/80 hover:text-white"
+        className="shrink-0 text-white/70 hover:text-white"
       >
         <X size={16} />
       </button>
