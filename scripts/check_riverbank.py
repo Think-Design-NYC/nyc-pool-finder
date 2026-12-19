@@ -32,6 +32,7 @@ Standard library only.
 import hashlib
 import html
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -39,7 +40,12 @@ import urllib.request
 from pathlib import Path
 
 PAGE = "https://parks.ny.gov/visit/state-parks/riverbank-state-park-denny-farrell-riverbank-state-park"
-SNAPSHOT = Path(__file__).resolve().parent.parent / "data" / "riverbank-watch.json"
+# RIVERBANK_SNAPSHOT points the comparison at another file — for trying the
+# watch against a doctored snapshot without touching the real one.
+SNAPSHOT = Path(
+    os.environ.get("RIVERBANK_SNAPSHOT")
+    or Path(__file__).resolve().parent.parent / "data" / "riverbank-watch.json"
+)
 USER_AGENT = "Mozilla/5.0 (compatible; page-watch/1.0)"
 # Which of the page's ~35 documents are watched: anything that could carry pool
 # times. The rest (picnic rules, tennis permits, film-shoot forms) would only
@@ -144,7 +150,7 @@ def main():
     changes = differences(old, new)
     if update:
         SNAPSHOT.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n")
-        print(f"Snapshot written to {SNAPSHOT.relative_to(SNAPSHOT.parent.parent)}.")
+        print(f"Snapshot written to {SNAPSHOT}.")
     if not changes:
         print("No change to Riverbank's pool hours, prices or documents.")
         return
