@@ -5,6 +5,13 @@
 // week and next, the same window the scraper gives NYC Parks pools. The next
 // PDF is a data edit, not a scrape: nothing in here names a season.
 //
+// `templates` is the regular weekly pattern. `periods` are dated exceptions
+// and annotations on top of it — the first one covering a date wins, so a
+// one-day entry (December 25) goes above the range it sits inside. A period
+// may replace the templates (a holiday-week timetable), and may carry its own
+// `label`, `schedule_pdf` and `notes` for as long as it is the current one. A
+// period with no templates keeps the regular pattern and only changes those.
+//
 // Everything is derived from `from`, never captured at import time. App.jsx
 // passes the reader's clock, so a cached PWA bundle still drops Riverbank to
 // closed on the day the season ends; the SEO plugin passes the scrape time,
@@ -29,8 +36,12 @@ function inSeason(iso, season = source.season) {
   return iso >= season.start && iso <= season.end
 }
 
-function isHoliday(iso, season = source.season) {
-  return (season.holidays ?? []).some((h) => h.date === iso)
+function holidayOn(iso, season = source.season) {
+  return (season.holidays ?? []).find((h) => h.date === iso) ?? null
+}
+
+function periodFor(iso) {
+  return (source.periods ?? []).find((p) => iso >= p.start && iso <= p.end) ?? null
 }
 
 function mondayOf(d) {
@@ -42,7 +53,7 @@ function mondayOf(d) {
 
 function sessionsForWeekday(weekday, date) {
   const out = []
-  for (const t of source.templates) {
+  for (const t of periodFor(date)?.templates ?? source.templates) {
     if (!t.days.includes(weekday)) continue
     out.push({
       session_type: t.session_type,
@@ -58,9 +69,13 @@ function sessionsForWeekday(weekday, date) {
 function buildDay(d, season) {
   const iso = toISODate(d)
   const weekday = WEEKDAYS[d.getDay()]
-  const live = inSeason(iso, season) && !isHoliday(iso, season)
+  const holiday = holidayOn(iso, season)
+  const live = inSeason(iso, season) && !holiday
   let building_hours = null
   if (live) building_hours = source.location.building_hours.Daily
+  // `closed` is for a day the park has said the pool is shut (New Year's Day);
+  // any other holiday just has no posted hours.
+  else if (holiday?.closed) building_hours = `Pool closed — ${holiday.name}`
   else if (inSeason(iso, season)) building_hours = HOLIDAY_HOURS
   return {
     date: iso,
@@ -101,7 +116,8 @@ function longDate(iso) {
 
 export function buildRiverbankPool(from = new Date()) {
   const today = nyTodayISO(from)
-  const { season } = source
+  const period = periodFor(today)
+  const season = { ...source.season, label: period?.label ?? source.season.label }
   const schedule_weeks = buildWeeks(today, season)
   const open = inSeason(today, season)
   const beforeSeason = today < season.start
@@ -115,13 +131,13 @@ export function buildRiverbankPool(from = new Date()) {
     phone: source.phone,
     park_phone: source.park_phone,
     url: source.url,
-    schedule_pdf: source.schedule_pdf,
+    schedule_pdf: period?.schedule_pdf ?? source.schedule_pdf ?? null,
     membership_required: source.membership_required,
     price_range: source.price_range,
     price_summary: source.price_summary,
     card_place: source.card_place,
     card_tag: source.card_tag,
-    notes: source.notes,
+    notes: period?.notes ?? source.notes,
     reduced_hours: false,
     notice_links: [],
     closure_reason: open || beforeSeason ? null : `since the ${season.label} schedule ended`,

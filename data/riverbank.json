@@ -6,20 +6,23 @@
   "phone": "(212) 694-3660",
   "park_phone": "(212) 694-3600",
   "url": "https://parks.ny.gov/visit/state-parks/riverbank-state-park-denny-farrell-riverbank-state-park",
-  "schedule_pdf": "https://parks.ny.gov/sites/default/files/2026-09/DFRBSP_Fall_SwimmingPoolSchedule.pdf",
+  "schedule_pdf": null,
   "membership_required": false,
   "card_place": "145 + Riverside",
   "card_tag": "NYS Parks · $2+ Call first",
   "price_range": "$1–$2 daily; lap pass $3–$30/30 days",
   "price_summary": "a $1–$2 walk-up ticket, or an advance lap pass ($3 per swim to $30 for 30 days) for the 6:30am 50-meter lap swim",
   "season": {
-    "label": "Fall 2026",
+    "label": "Winter 2027",
     "start": "2026-10-01",
-    "end": "2026-12-12",
+    "end": "2027-03-13",
     "holidays": [
       { "date": "2026-10-12", "name": "Columbus Day" },
       { "date": "2026-11-11", "name": "Veterans Day" },
-      { "date": "2026-11-26", "name": "Thanksgiving" }
+      { "date": "2026-11-26", "name": "Thanksgiving" },
+      { "date": "2027-01-01", "name": "New Year's Day", "closed": true },
+      { "date": "2027-01-18", "name": "Martin Luther King Jr. Day" },
+      { "date": "2027-02-15", "name": "Presidents' Day" }
     ]
   },
   "location": {
@@ -116,6 +119,113 @@
       "time": "2:00 p - 6:00 p",
       "session_type": "Family Recreational Swim",
       "notes": "50m all day (bulkhead out). Ages 16+."
+    }
+  ],
+  "periods": [
+    {
+      "label": "End of Year 2026",
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "schedule_pdf": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Aquatics_Schedule.pdf",
+      "notes": "End-of-year schedule: on December 25 only the morning lap swim and one all-ages session run. The pool is closed on January 1. Tickets are sold at the rink, not the pool. Call aquatics at (212) 694-3660 before you go.",
+      "templates": [
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "6:30 a - 8:15 a",
+          "session_type": "Adult Lap Swim",
+          "notes": "Lap swim card required, bought in advance ($3/swim–$30/30 days). Ages 18+."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "9:00 a - 1:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        }
+      ]
+    },
+    {
+      "label": "End of Year 2026",
+      "start": "2026-12-24",
+      "end": "2026-12-31",
+      "schedule_pdf": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Aquatics_Schedule.pdf",
+      "notes": "End-of-year schedule, December 24–31: morning lap swim and two all-ages recreational sessions every day, with no separate senior, adult or youth sessions. December 25 has the morning sessions only, and the pool is closed on January 1. Tickets are sold at the rink, not the pool. Call aquatics at (212) 694-3660 before you go.",
+      "templates": [
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "6:30 a - 8:15 a",
+          "session_type": "Adult Lap Swim",
+          "notes": "Lap swim card required, bought in advance ($3/swim–$30/30 days). Ages 18+."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "9:00 a - 1:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "2:00 p - 6:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        }
+      ]
+    },
+    {
+      "label": "End of Year 2026",
+      "start": "2026-12-13",
+      "end": "2026-12-23",
+      "schedule_pdf": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Aquatics_Schedule.pdf",
+      "notes": "End-of-year schedule, December 13–23: weekdays as usual, and all-ages recreational swim on both weekend days. From December 24 the weekday senior, adult and youth sessions stop until the new year; the pool is closed on January 1. Tickets are sold at the rink, not the pool. Call aquatics at (212) 694-3660 before you go.",
+      "templates": [
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "time": "6:30 a - 8:15 a",
+          "session_type": "Adult Lap Swim",
+          "notes": "Lap swim card required, bought in advance ($3/swim–$30/30 days). Ages 18+."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "time": "9:00 a - 11:00 a",
+          "session_type": "Senior Lap Swim",
+          "notes": "Seniors only. Proof of age 62+ or pre-authorization."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "time": "11:00 a - 2:30 p",
+          "session_type": "Adult Recreational Swim",
+          "notes": "Ages 18+."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "time": "3:30 p - 5:30 p",
+          "session_type": "Youth Recreational Swim",
+          "notes": "Ages 11–15 only."
+        },
+        {
+          "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "time": "6:30 p - 8:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        },
+        {
+          "days": ["Saturday", "Sunday"],
+          "time": "9:00 a - 1:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        },
+        {
+          "days": ["Saturday", "Sunday"],
+          "time": "2:00 p - 6:00 p",
+          "session_type": "All Ages Recreational Swim",
+          "notes": "Ages 16+ can enter without an adult."
+        }
+      ]
+    },
+    {
+      "label": "Fall 2026",
+      "start": "2027-01-02",
+      "end": "2027-03-13",
+      "notes": "NYS Parks has not posted a winter timetable yet; these are the fall hours, which we expect to continue through the winter session (to March 13). 6 lanes, 4 ft deep. 50m from 6:30–8:15am and on Sundays and holidays; 25 yards at other times. Saturday mornings the team takes half the lanes. Tickets are sold at the rink, not the pool. Call aquatics at (212) 694-3660 before you go."
     }
   ]
 }
