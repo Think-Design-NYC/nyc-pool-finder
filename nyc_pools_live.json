@@ -654,6 +654,24 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A Monday - PS 19",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Monday - PS 19",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C Monday - P 12X 045",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Monday",
                                 "time": "1:00 p - 2:00 p",
@@ -693,6 +711,24 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A Tuesday - PS",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Tuesday - Ps 161",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C Tuesday - PS 12x 045",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Tuesday",
                                 "time": "1:00 p - 2:00 p",
@@ -726,6 +762,24 @@
                                 "date": "2026-12-23"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A Wednesday - PS 1",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Wednesday - PS 161",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C Wednesday - PS 46",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Wednesday",
                                 "time": "1:00 p - 2:00 p",
@@ -738,13 +792,13 @@
                                 "date": "2026-12-23"
                             },
                             {
-                                "session_type": "Learn To Youth Swim",
+                                "session_type": "Asser Levy: Afterschool Learn to Swim (Wednesday)",
                                 "days": "Wednesday",
                                 "time": "4:00 p - 5:00 p",
                                 "date": "2026-12-23"
                             },
                             {
-                                "session_type": "Asser Levy: Afterschool Learn to Swim (Wednesday)",
+                                "session_type": "Learn To Youth Swim",
                                 "days": "Wednesday",
                                 "time": "4:00 p - 5:00 p",
                                 "date": "2026-12-23"
@@ -1578,6 +1632,18 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at Chelsea Class B Monday - P12x 045",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Chelsea Class C Monday - P12x 045",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "Water Aerobics",
                                 "days": "Monday",
                                 "time": "1:15 p - 2:15 p",
@@ -1629,6 +1695,18 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at Chelsea Class B Tuesday - PS 129",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Chelsea Class C Tuesday - P 12x 045",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Water Aerobics",
                                 "days": "Tuesday",
                                 "time": "1:15 p - 2:15 p",
@@ -1665,6 +1743,12 @@
                                 "session_type": "General Open Swim",
                                 "days": "Wednesday",
                                 "time": "11:00 a - 1:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Chelsea Class B Wednesday - PS 94K",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -3087,6 +3171,12 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at Gertrude Ederle Class B Monday - PS 138M@30",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Monday",
                                 "time": "1:00 p - 2:00 p",
@@ -3120,6 +3210,24 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at Gertrude Ederle Class A Tuesday - PS 85",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Gertrude Ederle Class B Tuesday - PS 138",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Gertrude Ederle Class C Tuesday - PS 12x 045",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Gertrude Ederle: Adult Water Exercise",
                                 "days": "Tuesday",
                                 "time": "1:00 p - 2:00 p",
@@ -3150,6 +3258,24 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
                                 "time": "7:00 a - 12:45 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Gertrude Ederle Class A Wednesday - PS 85",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Gertrude Ederle Class B Wednesday - PS 138",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Gertrude Ederle Class C Wednesday - PS 92",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -4732,6 +4858,24 @@
                                 "days": "Monday",
                                 "time": "6:30 a - 9:45 a",
                                 "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class A Monday - Ps 161",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class B Monday - PS 40",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class C Monday - Ps 245",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
                             }
                         ]
                     },
@@ -4746,6 +4890,18 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
                                 "time": "6:30 a - 9:45 a",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class A Tuesday - Ps 361",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class C Tuesday - Ps 238",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-22"
                             },
                             {
@@ -4791,6 +4947,24 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
                                 "time": "6:30 a - 9:45 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class A Wednesday - Ps 245",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class B Wednesday - PS 40",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Shirley Chisholm Class C Wednesday - Ps 361",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -5881,9 +6055,27 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at St. John's Class A Monday - PS 282",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Monday",
                                 "time": "11:00 a - 12:45 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class B Monday - PS 372K",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class C Monday - PS 282",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-21"
                             },
                             {
@@ -5956,9 +6148,27 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at St. John's Class A Tuesday - PS 5",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
                                 "time": "11:00 a - 12:45 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class B Tuesday - PS 372K",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class C Tuesday - PS 282",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-22"
                             },
                             {
@@ -6025,9 +6235,27 @@
                                 "date": "2026-12-23"
                             },
                             {
+                                "session_type": "Swim For Life at St. John's Class A Wednesday - The Bedford Village School",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
                                 "time": "11:00 a - 12:45 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class B Wednesday - PS 114",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. John's Class C Wednesday - PS 270",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -7718,6 +7946,24 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at FMAC Class A Monday - PS 24Q",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class B Monday - PS 81",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class C Monday - PS 124",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "FMAC: Adult Learn to Swim (Level 1B)",
                                 "days": "Monday",
                                 "time": "1:00 p - 2:00 p",
@@ -7811,13 +8057,31 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at FMAC Class A Tuesday - PS 24Q",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "FMAC: Parent and Tiny Tot Learn to Swim (Tuesday)",
                                 "days": "Tuesday",
                                 "time": "11:00 a - 12:00 p",
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at FMAC Class B Tuesday - PS 81",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "FMAC: Adult Learn to Swim (Level 3A)",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class C Tuesday - PS 124",
                                 "days": "Tuesday",
                                 "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-22"
@@ -7925,6 +8189,24 @@
                                 "session_type": "FMAC: Adult Water Exercise",
                                 "days": "Wednesday",
                                 "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class A Wednesday - PS 244Q",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class B Wednesday - PS 24Q",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at FMAC Class C Wednesday - PS 124",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -9045,6 +9327,24 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at Roy Wilkins Class A Monday - PS 118Q",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class B Monday - PS 176",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class C Monday - Goldie Maple Academy 27Q333",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "General Swim",
                                 "days": "Monday",
                                 "time": "1:15 p - 2:30 p",
@@ -9090,6 +9390,18 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at Roy Wilkins Class B Tuesday - PS 104",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class C Tuesday - Goldie Maple Academy 27Q333",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "Synchronized Swimming",
                                 "days": "Tuesday",
                                 "time": "1:15 p - 3:45 p",
@@ -9126,6 +9438,24 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Wednesday",
                                 "time": "7:00 a - 9:45 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class A Wednesday - PS 118Q",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class B Wednesday - PS 104",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at Roy Wilkins Class C Wednesday - PS 354Q",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
@@ -10011,6 +10341,24 @@
                                 "date": "2026-12-21"
                             },
                             {
+                                "session_type": "Swim For Life at St. Mary's Class A Monday - PS 16",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Monday - PS 72",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Monday - PS 16",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-21"
+                            },
+                            {
                                 "session_type": "General Swim",
                                 "days": "Monday",
                                 "time": "1:30 p - 4:00 p",
@@ -10050,6 +10398,24 @@
                                 "date": "2026-12-22"
                             },
                             {
+                                "session_type": "Swim For Life at St. Mary's Class A Tuesday - PS 12x314",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Tuesday - PS 72",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Tuesday - Ps 277x",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2026-12-22"
+                            },
+                            {
                                 "session_type": "General Swim",
                                 "days": "Tuesday",
                                 "time": "1:30 p - 5:00 p",
@@ -10080,6 +10446,24 @@
                                 "session_type": "St. Mary's: Senior Water Exercise",
                                 "days": "Wednesday",
                                 "time": "8:30 a - 9:30 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class A Wednesday - PS 16",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Wednesday - PS 72",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2026-12-23"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Wednesday - PS 16",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2026-12-23"
                             },
                             {
