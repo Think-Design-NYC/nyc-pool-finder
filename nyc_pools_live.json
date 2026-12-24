@@ -921,7 +921,7 @@
             {
                 "session_type": "General Open Swim",
                 "days": "Thursday",
-                "time": "2:30 p - 4:30 p",
+                "time": "2:30 p - 3:45 p",
                 "date": "2026-12-24"
             },
             {
@@ -1165,7 +1165,7 @@
                             {
                                 "session_type": "General Open Swim",
                                 "days": "Thursday",
-                                "time": "2:30 p - 4:30 p",
+                                "time": "2:30 p - 3:45 p",
                                 "date": "2026-12-24"
                             }
                         ]
@@ -1437,7 +1437,7 @@
                             {
                                 "session_type": "General Open Swim",
                                 "days": "Thursday",
-                                "time": "2:30 p - 4:30 p",
+                                "time": "2:30 p - 3:45 p",
                                 "date": "2026-12-31"
                             }
                         ]
@@ -1652,7 +1652,13 @@
             {
                 "session_type": "General Swim",
                 "days": "Thursday",
-                "time": "12:00 p - 4:45 p",
+                "time": "12:00 p - 2:30 p",
+                "date": "2026-12-24"
+            },
+            {
+                "session_type": "General Swim",
+                "days": "Thursday",
+                "time": "3:00 p - 4:45 p",
                 "date": "2026-12-24"
             },
             {
@@ -1824,7 +1830,13 @@
                             {
                                 "session_type": "General Swim",
                                 "days": "Thursday",
-                                "time": "12:00 p - 4:45 p",
+                                "time": "12:00 p - 2:30 p",
+                                "date": "2026-12-24"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Thursday",
+                                "time": "3:00 p - 4:45 p",
                                 "date": "2026-12-24"
                             }
                         ]
@@ -2018,6 +2030,12 @@
                                 "session_type": "Lap Swim",
                                 "days": "Thursday",
                                 "time": "7:00 a - 11:45 a",
+                                "date": "2026-12-31"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Thursday",
+                                "time": "3:00 p - 4:45 p",
                                 "date": "2026-12-31"
                             }
                         ]
@@ -7358,6 +7376,12 @@
                 "date": "2026-12-24"
             },
             {
+                "session_type": "Roy Wilkins: Senior Learn to Swim Beginner (Thursday)",
+                "days": "Thursday",
+                "time": "8:30 a - 9:30 a",
+                "date": "2026-12-24"
+            },
+            {
                 "session_type": "Roy Wilkins: Holiday Learn to Swim Class A",
                 "days": "Thursday",
                 "time": "10:00 a - 10:45 a",
@@ -7653,6 +7677,12 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Thursday",
                                 "time": "7:00 a - 8:15 a",
+                                "date": "2026-12-24"
+                            },
+                            {
+                                "session_type": "Roy Wilkins: Senior Learn to Swim Beginner (Thursday)",
+                                "days": "Thursday",
+                                "time": "8:30 a - 9:30 a",
                                 "date": "2026-12-24"
                             },
                             {
