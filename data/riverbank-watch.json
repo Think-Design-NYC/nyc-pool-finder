@@ -66,9 +66,19 @@
       "sha256": "6224a39594ed50f037b429a91858ce62b899c715cfd531ec459fae12ca997fec"
     },
     {
+      "text": "Aquatics Complex Swimming Pool Schedule",
+      "url": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Aquatics_Schedule_0.pdf",
+      "sha256": "bfed4e472af6a80381d556e233d0b9ba122e59d4dcc4ed88a56f5ba8cbafc85e"
+    },
+    {
       "text": "Fall/Winter Program Guide",
       "url": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_Fall_Winter_program_guide.pdf",
       "sha256": "ff0f0e055c7c895c8ad5999fdd00c38b1b807af18d67b9e43db42bd5e6326558"
+    },
+    {
+      "text": "Winter Recess Holiday Schedule",
+      "url": "https://parks.ny.gov/sites/default/files/2026-12/Riverbank_HolidaySchedule.pdf",
+      "sha256": "aaac789cd30c2be74f24ff9c4fe58a36ed5b4f3ab2987cd6066ce9c81877f34b"
     }
   ]
 }
