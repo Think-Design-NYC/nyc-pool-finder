@@ -1235,6 +1235,12 @@
                                 "date": "2027-01-04"
                             },
                             {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Monday",
+                                "time": "7:00 a - 10:45 a",
+                                "date": "2027-01-04"
+                            },
+                            {
                                 "session_type": "Water Aerobics",
                                 "days": "Monday",
                                 "time": "1:15 p - 2:15 p",
@@ -1265,6 +1271,12 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
                                 "time": "7:00 a - 9:45 a",
+                                "date": "2027-01-05"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Tuesday",
+                                "time": "7:00 a - 10:45 a",
                                 "date": "2027-01-05"
                             },
                             {
@@ -1301,6 +1313,12 @@
                                 "date": "2027-01-06"
                             },
                             {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Wednesday",
+                                "time": "7:00 a - 10:45 a",
+                                "date": "2027-01-06"
+                            },
+                            {
                                 "session_type": "Water Aerobics",
                                 "days": "Wednesday",
                                 "time": "1:15 p - 2:15 p",
@@ -1334,6 +1352,12 @@
                                 "date": "2027-01-07"
                             },
                             {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Thursday",
+                                "time": "7:00 a - 10:45 a",
+                                "date": "2027-01-07"
+                            },
+                            {
                                 "session_type": "Water Aerobics",
                                 "days": "Thursday",
                                 "time": "1:15 p - 2:15 p",
@@ -1364,6 +1388,12 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Friday",
                                 "time": "7:00 a - 9:45 a",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Friday",
+                                "time": "7:00 a - 10:45 a",
                                 "date": "2027-01-08"
                             },
                             {
@@ -2775,6 +2805,12 @@
                                 "days": "Saturday",
                                 "time": "12:00 p - 1:00 p",
                                 "date": "2027-01-09"
+                            },
+                            {
+                                "session_type": "General Open Swim",
+                                "days": "Saturday",
+                                "time": "12:45 p - 3:30 p",
+                                "date": "2027-01-09"
                             }
                         ]
                     },
@@ -3276,12 +3312,15 @@
         "pool_code": "B085",
         "status": "closed",
         "location": {
-            "address": "Bedford and Metropolitan Avenues",
-            "cross_streets": null,
-            "city": "New York",
+            "address": "261 Bedford Avenue",
+            "cross_streets": "Bedford Avenue and Metropolitan Avenue",
+            "city": "Brooklyn",
             "state": "NY",
-            "zip_code": null,
-            "building_hours": null
+            "zip_code": "11211",
+            "building_hours": {
+                "Monday_Friday": "7:00 AM - 10:00 PM",
+                "Saturday_Sunday": "8:00 AM - 4:00 PM"
+            }
         },
         "phone": "(718) 599-5707",
         "url": "https://www.nycgovparks.org/parks/B085/facilities/indoor-pools",
@@ -3657,6 +3696,30 @@
                 "days": "Saturday",
                 "time": "5:00 p - 7:30 p",
                 "date": "2027-01-02"
+            },
+            {
+                "session_type": "Open Lap Swim",
+                "days": "Sunday",
+                "time": "8:00 a - 11:00 a",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "General Swim",
+                "days": "Sunday",
+                "time": "11:15 a - 2:00 p",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "Open Lap Swim",
+                "days": "Sunday",
+                "time": "2:15 p - 3:45 p",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "Shirley Chisholm: Swim Prep",
+                "days": "Sunday",
+                "time": "3:00 p - 4:00 p",
+                "date": "2027-01-03"
             }
         ],
         "schedule_weeks": [
@@ -3926,8 +3989,33 @@
                         "weekday": "Sunday",
                         "building_hours": "8:00 a - 4:00 p",
                         "holiday": null,
-                        "note": "There are no programs at this pool today.",
-                        "sessions": []
+                        "note": null,
+                        "sessions": [
+                            {
+                                "session_type": "Open Lap Swim",
+                                "days": "Sunday",
+                                "time": "8:00 a - 11:00 a",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Sunday",
+                                "time": "11:15 a - 2:00 p",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "Open Lap Swim",
+                                "days": "Sunday",
+                                "time": "2:15 p - 3:45 p",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "Shirley Chisholm: Swim Prep",
+                                "days": "Sunday",
+                                "time": "3:00 p - 4:00 p",
+                                "date": "2027-01-03"
+                            }
+                        ]
                     }
                 ]
             },
@@ -4109,6 +4197,12 @@
                                 "days": "Sunday",
                                 "time": "12:00 p - 1:00 p",
                                 "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Shirley Chisholm: Swim Prep",
+                                "days": "Sunday",
+                                "time": "3:00 p - 4:00 p",
+                                "date": "2027-01-10"
                             }
                         ]
                     }
@@ -4177,7 +4271,7 @@
             {
                 "session_type": "Adult Lap Swim",
                 "days": "Monday",
-                "time": "1:15 p - 2:45 p",
+                "time": "1:00 p - 2:45 p",
                 "date": "2026-12-28"
             },
             {
@@ -4243,7 +4337,7 @@
             {
                 "session_type": "Adult Lap Swim",
                 "days": "Tuesday",
-                "time": "1:15 p - 2:45 p",
+                "time": "1:00 p - 2:45 p",
                 "date": "2026-12-29"
             },
             {
@@ -4337,6 +4431,12 @@
                 "date": "2026-12-31"
             },
             {
+                "session_type": "General Swim",
+                "days": "Thursday",
+                "time": "8:45 a - 9:45 a",
+                "date": "2026-12-31"
+            },
+            {
                 "session_type": "St. John's: High Intensity Water Exercise (Seniors)",
                 "days": "Thursday",
                 "time": "10:00 a - 10:45 a",
@@ -4357,7 +4457,7 @@
             {
                 "session_type": "Adult Lap Swim",
                 "days": "Thursday",
-                "time": "1:15 p - 2:45 p",
+                "time": "1:00 p - 2:45 p",
                 "date": "2026-12-31"
             },
             {
@@ -4466,7 +4566,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Monday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2026-12-28"
                             },
                             {
@@ -4541,7 +4641,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2026-12-29"
                             },
                             {
@@ -4653,6 +4753,12 @@
                                 "date": "2026-12-31"
                             },
                             {
+                                "session_type": "General Swim",
+                                "days": "Thursday",
+                                "time": "8:45 a - 9:45 a",
+                                "date": "2026-12-31"
+                            },
+                            {
                                 "session_type": "St. John's: High Intensity Water Exercise (Seniors)",
                                 "days": "Thursday",
                                 "time": "10:00 a - 10:45 a",
@@ -4673,7 +4779,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Thursday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2026-12-31"
                             },
                             {
@@ -4791,7 +4897,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Monday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2027-01-04"
                             },
                             {
@@ -4848,7 +4954,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Tuesday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2027-01-05"
                             },
                             {
@@ -4950,7 +5056,7 @@
                             {
                                 "session_type": "Adult Lap Swim",
                                 "days": "Thursday",
-                                "time": "1:15 p - 2:45 p",
+                                "time": "1:00 p - 2:45 p",
                                 "date": "2027-01-07"
                             },
                             {
@@ -6776,7 +6882,7 @@
         "phone": "(718) 276-8686",
         "url": "https://www.nycgovparks.org/parks/Q448/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Due to unforeseen circumstances the pool at Roy Wilkins Recreation Center will be closed on Sunday, December 27, 2026. We expect the pool to reopen on Monday, December 28. We apologize for this inconvenience. Beginning on Tuesday, December 22, 2026 the gymnasium at Roy Wilkins Recreation Center will be temporarily closed for repairs to the gymnasium floor. The project is expected to take six weeks",
+        "notes": "Beginning on Tuesday, December 22, 2026 the gymnasium at Roy Wilkins Recreation Center will be temporarily closed for repairs to the gymnasium floor. The project is expected to take six weeks to complete. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -7028,6 +7134,12 @@
                 "session_type": "Family Swim",
                 "days": "Sunday",
                 "time": "11:00 a - 2:00 p",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "General Swim",
+                "days": "Sunday",
+                "time": "2:00 p - 3:45 p",
                 "date": "2027-01-03"
             },
             {
@@ -7349,6 +7461,12 @@
                                 "date": "2027-01-03"
                             },
                             {
+                                "session_type": "General Swim",
+                                "days": "Sunday",
+                                "time": "2:00 p - 3:45 p",
+                                "date": "2027-01-03"
+                            },
+                            {
                                 "session_type": "Open Lap Swim",
                                 "days": "Sunday",
                                 "time": "4:00 p - 5:30 p",
@@ -7564,6 +7682,24 @@
                             {
                                 "session_type": "Open Lap Swim",
                                 "days": "Sunday",
+                                "time": "8:00 a - 10:45 a",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Family Swim",
+                                "days": "Sunday",
+                                "time": "11:00 a - 2:00 p",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Sunday",
+                                "time": "2:00 p - 3:45 p",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Open Lap Swim",
+                                "days": "Sunday",
                                 "time": "4:00 p - 5:30 p",
                                 "date": "2027-01-10"
                             }
@@ -7592,7 +7728,7 @@
         "phone": "(718) 402-5157",
         "url": "https://www.nycgovparks.org/parks/X045/facilities/indoor-pools",
         "membership_required": true,
-        "notes": null,
+        "notes": "Mary's Recreation Center will be closed on Friday, January 1, 2027. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year's Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
