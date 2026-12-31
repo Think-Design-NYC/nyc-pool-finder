@@ -485,6 +485,24 @@
                                 "date": "2027-01-04"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A - Monday",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-04"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B - Monday",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-04"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C - Monday",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-04"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Monday",
                                 "time": "1:00 p - 2:00 p",
@@ -524,6 +542,24 @@
                                 "date": "2027-01-05"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A - Tuesday",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-05"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Tuesday - P.S 161",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-05"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C - Tuesday",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-05"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Tuesday",
                                 "time": "1:00 p - 2:00 p",
@@ -557,6 +593,24 @@
                                 "date": "2027-01-06"
                             },
                             {
+                                "session_type": "Swim For Life at Asser Levy Class A Wednesday - P.S/M.S 34 FDR",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-06"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Wednesday - P.S 161",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-06"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C Wednesday - P.S 46",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-06"
+                            },
+                            {
                                 "session_type": "Asser Levy: Adult Water Exercise",
                                 "days": "Wednesday",
                                 "time": "1:00 p - 2:00 p",
@@ -569,13 +623,13 @@
                                 "date": "2027-01-06"
                             },
                             {
-                                "session_type": "Asser Levy: Afterschool Learn to Swim (Wednesday)",
+                                "session_type": "Learn To Youth Swim",
                                 "days": "Wednesday",
                                 "time": "4:00 p - 5:00 p",
                                 "date": "2027-01-06"
                             },
                             {
-                                "session_type": "Learn To Youth Swim",
+                                "session_type": "Asser Levy: Afterschool Learn to Swim (Wednesday)",
                                 "days": "Wednesday",
                                 "time": "4:00 p - 5:00 p",
                                 "date": "2027-01-06"
@@ -599,6 +653,24 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Thursday",
                                 "time": "7:00 a - 9:45 a",
+                                "date": "2027-01-07"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class A Thursday - P.S 133",
+                                "days": "Thursday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-07"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Thursday - P.S 133",
+                                "days": "Thursday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-07"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C  - Thursday",
+                                "days": "Thursday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2027-01-07"
                             },
                             {
@@ -632,6 +704,24 @@
                                 "session_type": "Adult Lap Swim",
                                 "days": "Friday",
                                 "time": "7:00 a - 9:45 a",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class A Friday - P.S 133",
+                                "days": "Friday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class B Friday - P.S 133",
+                                "days": "Friday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Swim For Life at Asser Levy Class C Friday - P.S 188",
+                                "days": "Friday",
+                                "time": "12:00 p - 1:00 p",
                                 "date": "2027-01-08"
                             },
                             {
@@ -1458,6 +1548,12 @@
                                 "days": "Saturday",
                                 "time": "12:45 p - 3:45 p",
                                 "date": "2027-01-09"
+                            },
+                            {
+                                "session_type": "Teen Swim SNL",
+                                "days": "Saturday",
+                                "time": "4:30 p - 7:00 p",
+                                "date": "2027-01-09"
                             }
                         ]
                     },
@@ -1511,7 +1607,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": "The elevator at this location is currently out of service. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2043,7 +2139,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": "The elevator at this location is currently out of service. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -3185,7 +3281,7 @@
         },
         "phone": "(718) 485-4633",
         "url": "https://www.nycgovparks.org/parks/B270/facilities/indoor-pools",
-        "membership_required": null,
+        "membership_required": true,
         "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve. Brownsville Recreation Center is open with limited access due to construction. The Golden Age side of the building is open, while the main side of the building is closed. There will be no access to the indoor pool and gymnasium at this time.",
         "reduced_hours": false,
         "notice_links": [
@@ -3262,68 +3358,6 @@
                         "building_hours": "8:00 a - 4:00 p",
                         "holiday": null,
                         "note": "There are no programs at this pool today.",
-                        "sessions": []
-                    }
-                ]
-            },
-            {
-                "start": "2027-01-04",
-                "end": "2027-01-10",
-                "days": [
-                    {
-                        "date": "2027-01-04",
-                        "weekday": "Monday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-05",
-                        "weekday": "Tuesday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-06",
-                        "weekday": "Wednesday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-07",
-                        "weekday": "Thursday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-08",
-                        "weekday": "Friday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-09",
-                        "weekday": "Saturday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
-                        "sessions": []
-                    },
-                    {
-                        "date": "2027-01-10",
-                        "weekday": "Sunday",
-                        "building_hours": null,
-                        "holiday": null,
-                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
                         "sessions": []
                     }
                 ]
@@ -4543,6 +4577,36 @@
                 "days": "Saturday",
                 "time": "7:00 p - 8:00 p",
                 "date": "2027-01-02"
+            },
+            {
+                "session_type": "Adult Lap Swim",
+                "days": "Sunday",
+                "time": "8:15 a - 9:45 a",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "General Swim",
+                "days": "Sunday",
+                "time": "10:00 a - 11:15 a",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "Family Swim",
+                "days": "Sunday",
+                "time": "11:30 a - 1:15 p",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "Children/Teen Swim",
+                "days": "Sunday",
+                "time": "1:30 p - 2:30 p",
+                "date": "2027-01-03"
+            },
+            {
+                "session_type": "Adult Lap Swim",
+                "days": "Sunday",
+                "time": "2:45 p - 4:15 p",
+                "date": "2027-01-03"
             }
         ],
         "schedule_weeks": [
@@ -4890,8 +4954,39 @@
                         "weekday": "Sunday",
                         "building_hours": "8:00 a - 5:45 p",
                         "holiday": null,
-                        "note": "There are no programs at this pool today.",
-                        "sessions": []
+                        "note": null,
+                        "sessions": [
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Sunday",
+                                "time": "8:15 a - 9:45 a",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Sunday",
+                                "time": "10:00 a - 11:15 a",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "Family Swim",
+                                "days": "Sunday",
+                                "time": "11:30 a - 1:15 p",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "Children/Teen Swim",
+                                "days": "Sunday",
+                                "time": "1:30 p - 2:30 p",
+                                "date": "2027-01-03"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Sunday",
+                                "time": "2:45 p - 4:15 p",
+                                "date": "2027-01-03"
+                            }
+                        ]
                     }
                 ]
             },
@@ -5240,8 +5335,39 @@
                         "weekday": "Sunday",
                         "building_hours": "8:00 a - 5:45 p",
                         "holiday": null,
-                        "note": "There are no programs at this pool today.",
-                        "sessions": []
+                        "note": null,
+                        "sessions": [
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Sunday",
+                                "time": "8:15 a - 9:45 a",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "General Swim",
+                                "days": "Sunday",
+                                "time": "10:00 a - 11:15 a",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Family Swim",
+                                "days": "Sunday",
+                                "time": "11:30 a - 1:15 p",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Children/Teen Swim",
+                                "days": "Sunday",
+                                "time": "1:30 p - 2:30 p",
+                                "date": "2027-01-10"
+                            },
+                            {
+                                "session_type": "Adult Lap Swim",
+                                "days": "Sunday",
+                                "time": "2:45 p - 4:15 p",
+                                "date": "2027-01-10"
+                            }
+                        ]
                     }
                 ]
             }
@@ -5637,6 +5763,18 @@
             },
             {
                 "session_type": "FMAC: Adult Water Exercise",
+                "days": "Thursday",
+                "time": "1:00 p - 2:00 p",
+                "date": "2026-12-31"
+            },
+            {
+                "session_type": "FMAC: Adult Learn to Swim (Level 1)",
+                "days": "Thursday",
+                "time": "1:00 p - 2:00 p",
+                "date": "2026-12-31"
+            },
+            {
+                "session_type": "FMAC: Adult Learn to Swim (Level 2)",
                 "days": "Thursday",
                 "time": "1:00 p - 2:00 p",
                 "date": "2026-12-31"
@@ -6205,6 +6343,18 @@
                             },
                             {
                                 "session_type": "FMAC: Adult Water Exercise",
+                                "days": "Thursday",
+                                "time": "1:00 p - 2:00 p",
+                                "date": "2026-12-31"
+                            },
+                            {
+                                "session_type": "FMAC: Adult Learn to Swim (Level 1)",
+                                "days": "Thursday",
+                                "time": "1:00 p - 2:00 p",
+                                "date": "2026-12-31"
+                            },
+                            {
+                                "session_type": "FMAC: Adult Learn to Swim (Level 2)",
                                 "days": "Thursday",
                                 "time": "1:00 p - 2:00 p",
                                 "date": "2026-12-31"
@@ -8123,6 +8273,24 @@
                                 "date": "2027-01-04"
                             },
                             {
+                                "session_type": "Swim For Life at St. Mary's Class A Monday - P.S 195",
+                                "days": "Monday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-04"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Monday - P.S 41",
+                                "days": "Monday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-04"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Monday - P.S 277x",
+                                "days": "Monday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-04"
+                            },
+                            {
                                 "session_type": "St. Mary's: Afterschool Learn to Swim (Monday)",
                                 "days": "Monday",
                                 "time": "4:00 p - 5:00 p",
@@ -8144,6 +8312,24 @@
                         "note": null,
                         "sessions": [
                             {
+                                "session_type": "Swim For Life at St. Mary's Class A Tuesday - P.S 195",
+                                "days": "Tuesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-05"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Tuesday - P.S 12x314",
+                                "days": "Tuesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-05"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Tuesday - P.S 277x",
+                                "days": "Tuesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-05"
+                            },
+                            {
                                 "session_type": "St. Mary's: Swim Prep",
                                 "days": "Tuesday",
                                 "time": "5:00 p - 6:30 p",
@@ -8158,6 +8344,24 @@
                         "holiday": null,
                         "note": null,
                         "sessions": [
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class A Wednesday - P.S 195",
+                                "days": "Wednesday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-06"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Wednesday - P.S 85",
+                                "days": "Wednesday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-06"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C - Wednesday",
+                                "days": "Wednesday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-06"
+                            },
                             {
                                 "session_type": "St. Mary's: Senior Water Exercise",
                                 "days": "Wednesday",
@@ -8180,6 +8384,24 @@
                         "note": null,
                         "sessions": [
                             {
+                                "session_type": "Swim For Life at St. Mary's Class A Thursday - P.S 195",
+                                "days": "Thursday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-07"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Thursday - P.S 85",
+                                "days": "Thursday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-07"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Thursday - P.S 65x",
+                                "days": "Thursday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-07"
+                            },
+                            {
                                 "session_type": "St. Mary's: Senior Learn to Swim Level 1 (Thursday)",
                                 "days": "Thursday",
                                 "time": "1:30 p - 2:30 p",
@@ -8194,6 +8416,24 @@
                         "holiday": null,
                         "note": null,
                         "sessions": [
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class A Friday - P.S 195",
+                                "days": "Friday",
+                                "time": "10:00 a - 11:00 a",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class B Friday - P.S 41",
+                                "days": "Friday",
+                                "time": "11:00 a - 12:00 p",
+                                "date": "2027-01-08"
+                            },
+                            {
+                                "session_type": "Swim For Life at St. Mary's Class C Friday - P.S 65x",
+                                "days": "Friday",
+                                "time": "12:00 p - 1:00 p",
+                                "date": "2027-01-08"
+                            },
                             {
                                 "session_type": "St. Mary's: Senior Learn to Swim Level 2 (Friday)",
                                 "days": "Friday",
