@@ -18,7 +18,7 @@
         "phone": "(212) 447-2020",
         "url": "https://www.nycgovparks.org/parks/M164/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -821,7 +821,7 @@
         "phone": "(212) 255-3705",
         "url": "https://www.nycgovparks.org/parks/M260/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": null,
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -1351,7 +1351,7 @@
                             {
                                 "session_type": "Chelsea Blue Dolphins Swim Team",
                                 "days": "Monday",
-                                "time": "5:00 p - 6:30 p",
+                                "time": "5:00 p - 6:15 p",
                                 "date": "2027-01-04"
                             }
                         ]
@@ -1435,7 +1435,7 @@
                             {
                                 "session_type": "Chelsea Blue Dolphins Swim Team",
                                 "days": "Wednesday",
-                                "time": "5:00 p - 6:30 p",
+                                "time": "5:00 p - 6:15 p",
                                 "date": "2027-01-06"
                             }
                         ]
@@ -1607,7 +1607,7 @@
         "phone": "(212) 754-5411",
         "url": "https://www.nycgovparks.org/parks/M130/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "The elevator at this location is currently out of service. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": "The elevator at this location is currently out of service. Please call the front desk for any updates or additional information needed at 212-754-5411.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -2139,7 +2139,7 @@
         "phone": "(212) 397-3159",
         "url": "https://www.nycgovparks.org/parks/M063/facilities/indoor-pools",
         "membership_required": true,
-        "notes": "The elevator at this location is currently out of service. Recreation Centers will open at their regularly scheduled hours and close at 5:00 p.m., on Thursday, December 31, 2026 for New Year\u2019s Eve.",
+        "notes": "The elevator at this location is currently out of service. Please call the front desk for any updates or additional information needed at 212-397-3159.",
         "reduced_hours": false,
         "notice_links": [],
         "closure_reason": null,
@@ -3358,6 +3358,68 @@
                         "building_hours": "8:00 a - 4:00 p",
                         "holiday": null,
                         "note": "There are no programs at this pool today.",
+                        "sessions": []
+                    }
+                ]
+            },
+            {
+                "start": "2027-01-04",
+                "end": "2027-01-10",
+                "days": [
+                    {
+                        "date": "2027-01-04",
+                        "weekday": "Monday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-05",
+                        "weekday": "Tuesday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-06",
+                        "weekday": "Wednesday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-07",
+                        "weekday": "Thursday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-08",
+                        "weekday": "Friday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-09",
+                        "weekday": "Saturday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
+                        "sessions": []
+                    },
+                    {
+                        "date": "2027-01-10",
+                        "weekday": "Sunday",
+                        "building_hours": null,
+                        "holiday": null,
+                        "note": "There are no programs scheduled at this time, please try the next 7 days or check back later.",
                         "sessions": []
                     }
                 ]
@@ -7645,237 +7707,6 @@
                                 "days": "Sunday",
                                 "time": "4:00 p - 5:30 p",
                                 "date": "2027-01-03"
-                            }
-                        ]
-                    }
-                ]
-            },
-            {
-                "start": "2027-01-04",
-                "end": "2027-01-10",
-                "days": [
-                    {
-                        "date": "2027-01-04",
-                        "weekday": "Monday",
-                        "building_hours": "6:00 a - 10:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins: Senior Water Exercise (Monday and Wednesday Afternoons)",
-                                "days": "Monday",
-                                "time": "2:30 p - 3:30 p",
-                                "date": "2027-01-04"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: SQPA Afterschool Learn to Swim",
-                                "days": "Monday",
-                                "time": "4:00 p - 5:00 p",
-                                "date": "2027-01-04"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-05",
-                        "weekday": "Tuesday",
-                        "building_hours": "6:00 a - 10:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins: Senior Water Exercise (Tuesday Mornings)",
-                                "days": "Tuesday",
-                                "time": "8:30 a - 9:30 a",
-                                "date": "2027-01-05"
-                            },
-                            {
-                                "session_type": "Synchronized Swimming",
-                                "days": "Tuesday",
-                                "time": "1:15 p - 3:45 p",
-                                "date": "2027-01-05"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Afterschool Learn to Swim (Tuesday)",
-                                "days": "Tuesday",
-                                "time": "4:00 p - 4:45 p",
-                                "date": "2027-01-05"
-                            },
-                            {
-                                "session_type": "Roy Wilkins Piranhas Swim Team",
-                                "days": "Tuesday",
-                                "time": "5:00 p - 6:30 p",
-                                "date": "2027-01-05"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-06",
-                        "weekday": "Wednesday",
-                        "building_hours": "6:00 a - 10:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins: Adult Learn to Swim Beginner (Wednesday)",
-                                "days": "Wednesday",
-                                "time": "1:15 p - 2:15 p",
-                                "date": "2027-01-06"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Senior Water Exercise (Monday and Wednesday Afternoons)",
-                                "days": "Wednesday",
-                                "time": "2:30 p - 3:30 p",
-                                "date": "2027-01-06"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: SQPA Afterschool Learn to Swim",
-                                "days": "Wednesday",
-                                "time": "4:00 p - 5:00 p",
-                                "date": "2027-01-06"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-07",
-                        "weekday": "Thursday",
-                        "building_hours": "6:00 a - 10:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins: Senior Learn to Swim Beginner (Thursday)",
-                                "days": "Thursday",
-                                "time": "8:30 a - 9:30 a",
-                                "date": "2027-01-07"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Advanced Afterschool Learn to Swim (Thursday)",
-                                "days": "Thursday",
-                                "time": "4:00 p - 5:00 p",
-                                "date": "2027-01-07"
-                            },
-                            {
-                                "session_type": "Roy Wilkins Piranhas Swim Team",
-                                "days": "Thursday",
-                                "time": "5:00 p - 6:30 p",
-                                "date": "2027-01-07"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Afterschool Learn to Swim (Thursday)",
-                                "days": "Thursday",
-                                "time": "7:00 p - 8:00 p",
-                                "date": "2027-01-07"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-08",
-                        "weekday": "Friday",
-                        "building_hours": "6:00 a - 10:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins: Senior Learn to Swim Beginner (Friday)",
-                                "days": "Friday",
-                                "time": "2:00 p - 3:00 p",
-                                "date": "2027-01-08"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Senior Learn to Swim Advanced Beginner (Friday)",
-                                "days": "Friday",
-                                "time": "3:15 p - 4:00 p",
-                                "date": "2027-01-08"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Adaptive Aquatics",
-                                "days": "Friday",
-                                "time": "4:00 p - 4:45 p",
-                                "date": "2027-01-08"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Afterschool Learn to Swim (Friday)",
-                                "days": "Friday",
-                                "time": "5:15 p - 6:15 p",
-                                "date": "2027-01-08"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Advanced Afterschool Learn to Swim (Friday)",
-                                "days": "Friday",
-                                "time": "6:30 p - 7:15 p",
-                                "date": "2027-01-08"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-09",
-                        "weekday": "Saturday",
-                        "building_hours": "8:00 a - 8:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Roy Wilkins Piranhas Swim Team",
-                                "days": "Saturday",
-                                "time": "9:00 a - 10:30 a",
-                                "date": "2027-01-09"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Children's Learn to Swim - Saturday Water Test",
-                                "days": "Saturday",
-                                "time": "10:00 a - 12:00 p",
-                                "date": "2027-01-09"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Parent and Tots Learn to Swim",
-                                "days": "Saturday",
-                                "time": "12:30 p - 1:00 p",
-                                "date": "2027-01-09"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Adult Learn to Swim (Saturday)",
-                                "days": "Saturday",
-                                "time": "1:00 p - 2:00 p",
-                                "date": "2027-01-09"
-                            },
-                            {
-                                "session_type": "Roy Wilkins: Teen Learn to Swim (Saturday)",
-                                "days": "Saturday",
-                                "time": "4:00 p - 5:00 p",
-                                "date": "2027-01-09"
-                            }
-                        ]
-                    },
-                    {
-                        "date": "2027-01-10",
-                        "weekday": "Sunday",
-                        "building_hours": "8:00 a - 6:00 p",
-                        "holiday": null,
-                        "note": null,
-                        "sessions": [
-                            {
-                                "session_type": "Open Lap Swim",
-                                "days": "Sunday",
-                                "time": "8:00 a - 10:45 a",
-                                "date": "2027-01-10"
-                            },
-                            {
-                                "session_type": "Family Swim",
-                                "days": "Sunday",
-                                "time": "11:00 a - 2:00 p",
-                                "date": "2027-01-10"
-                            },
-                            {
-                                "session_type": "General Swim",
-                                "days": "Sunday",
-                                "time": "2:00 p - 3:45 p",
-                                "date": "2027-01-10"
-                            },
-                            {
-                                "session_type": "Open Lap Swim",
-                                "days": "Sunday",
-                                "time": "4:00 p - 5:30 p",
-                                "date": "2027-01-10"
                             }
                         ]
                     }
